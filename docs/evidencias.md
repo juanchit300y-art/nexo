@@ -4,10 +4,10 @@ Cada tema necesita implementación y prueba. Este archivo no es una calificació
 
 ## Módulo 3 · Gestores de paquetes
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: docs/instalacion.md, package.json, package-lock.json
+Prueba o captura: Se ejecutó node --version (v24.22.0), npm install (generando un único lockfile package-lock.json) y npm run dev, verificando que el catálogo NEXO carga los 18 héroes en el navegador.
+Qué aprendí: A justificar la elección del gestor de paquetes, mantener un solo lockfile para evitar inconsistencias entre máquinas y diferenciar npm install de los comandos de instalación reproducible (npm ci, pnpm install --frozen-lockfile, yarn install --immutable).
+Pendiente: Verificar npm ci dentro del pipeline de CI en el módulo 6.
 
 ## Módulo 4 · Primer proyecto React y Vite
 
