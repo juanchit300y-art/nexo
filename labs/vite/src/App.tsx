@@ -7,6 +7,7 @@ import { filtrarHeroes } from "../../../packages/dominio/filtrar"; //funcion par
 import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { reclutar } from "../../../packages/dominio/reclutar";
 import { etiquetaMision } from "../../../packages/dominio/etiqueta";
+import { cargarJSON } from "../../../packages/dominio/cargar";
 
 export function App() {
   const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({ estado: "cargando" });
@@ -40,18 +41,18 @@ export function App() {
   useEffect(() => {
 
     const controller = new AbortController();
+    const url = import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1"; //para cargarJSON
     setCarga({ estado: "cargando" });
     
-    fetch((import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1") + "/catalogo", { signal: controller.signal })
-      
-      .then(r => { if (!r.ok) throw new Error("No pudimos cargar los héroes"); return r.json(); })
-      
-        // antes solo miraba si datos.heroes era un array, ahora valido todo el contenido con safeParse
+    cargarJSON<unknown>(url + "/catalogo", controller.signal)
+
+      // antes solo miraba si datos.heroes era un array, ahora valido todo el contenido con safeParse
       .then((datos: unknown) => { 
         if (!esObjeto(datos)) throw new Error("Respuesta inválida");
         const validado = catalogoSchema.safeParse(datos);
         if (!validado.success) throw new Error("Catálogo inválido");
-        setCarga({ estado: "listo", datos: validado.data.heroes }); })
+        setCarga({ estado: "listo", datos: validado.data.heroes }); 
+      })
 
       .catch(e => { if (!controller.signal.aborted) setCarga({ estado: "error", mensaje: String(e) }); })
     return () => controller.abort();
