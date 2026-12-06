@@ -34,10 +34,13 @@ Pendiente: Agregar pruebas automatizadas para los esquemas de Zod en el paso de 
 
 ## Módulo 3 · Funciones flecha y anónimas
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: packages/dominio/filtrar.ts (filtrarHeroes), labs/vite/src/App.tsx (App, estado busqueda y callback onChange)
+
+Prueba o captura: Pasaron los 3 casos de prueba de filtrarHeroes (BRUMA encuentra Bruma, búsqueda vacía conserva los 18 héroes, nombre inexistente devuelve []), npm run typecheck pasó con 0 errores y en npm run dev el buscador filtra la lista en vivo.
+
+Qué aprendí: A usar funciones flecha anónimas como callbacks en .filter() y en eventos de React (onChange). En filtrarHeroes aproveché el cierre léxico (closure) calculando `termino` una sola vez fuera del callback para que la función flecha lo capture sin recalcularlo por cada héroe y sin crear su propio contexto `this`.
+
+Pendiente: Agregar pruebas unitarias automatizadas para filtrarHeroes en el paso de testing frontend.
 
 ## Módulo 3 · Recorrer arrays y objetos
 

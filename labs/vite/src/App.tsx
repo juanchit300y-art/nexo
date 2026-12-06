@@ -3,11 +3,13 @@ import type { Heroe } from "../../../packages/dominio/tipos";
 import {TarjetaHeroe} from "./TarjetaHeroe" //importo el componente de tarjetaHeroe
 import { type EstadoCarga, esObjeto } from "../../../packages/dominio/estado"; 
 import { catalogoSchema, fixtureCatalogoInvalido } from "../../../packages/dominio/esquemas";
+import { filtrarHeroes } from "../../../packages/dominio/filtrar"; //funcion para filtrar heroes
 
 export function App() {
   const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({ estado: "cargando" });
   const [intento, setIntento] = useState(0);
-  const [seleccionado, setSeleccionado] = useState<Heroe | null>(null);
+  const [seleccionado, setSeleccionado] = useState<Heroe | null>(null); //para elegir un heroe
+  const [busqueda, setBusqueda] = useState(""); //guarda lo que el usuario escribe en la busqueda
 
   // funcion para simular un fixture invalido como se comportaria el Zod
   function probarFixtureInvalido() {
@@ -37,6 +39,10 @@ export function App() {
     return () => controller.abort();
   }, [intento]);
 
+  // lista de heroes filtrados por BUSQUEDA
+  const heroesFiltrados = carga.estado === "listo"
+    ? filtrarHeroes(carga.datos, busqueda)
+    : [];
 
   return <main>
     <header><p>RETO 04 / MI LABORATORIO</p><h1>NEXO</h1><p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p></header>
@@ -45,10 +51,19 @@ export function App() {
     <button onClick={probarFixtureInvalido}>Simular catálogo inválido</button>
     
     {carga.estado === "cargando" ? <p role="status">Buscando héroes…</p> : carga.estado === "error" ? <div role="alert"><p>{carga.mensaje}</p><button onClick={() => setIntento(n => n + 1)}>Reintentar</button></div> : <>
-      <h2>{carga.datos.length} héroes disponibles</h2>
+      <h2>{heroesFiltrados.length} héroes disponibles</h2>
+      
+      {/* campo para la busqueda */}
+      <input
+        type="search"
+        placeholder="Buscar héroe..."
+        value={busqueda}
+        onChange={(e) => setBusqueda(e.target.value)}
+      />
+
       {/* para que se vea que heroe tengo seleccionado en el momento */}
       {seleccionado && <p>Héroe seleccionado: {seleccionado.nombre}</p>} 
-      <div className="catalogo">{carga.datos.map(heroe => (
+      <div className="catalogo">{heroesFiltrados.map(heroe => (
         // añadi el componente de tarjetaHeroe para presentar cada heroe
         <TarjetaHeroe
           key={heroe.id}
