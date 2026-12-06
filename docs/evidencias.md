@@ -64,10 +64,13 @@ Pendiente: Incluir una prueba unitaria automatizada con Vitest que detecte mutac
 
 ## Módulo 3 · JavaScript moderno
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: packages/dominio/etiqueta.ts (etiquetaMision), labs/vite/src/detalleMision.ts (obtenerDetalleMision), labs/vite/src/App.tsx (App, etiqueta, abrirDetalleMision)
+
+Prueba o captura: Pasaron los 3 casos de prueba de etiquetaMision en la plataforma (sin misión devuelve "Sin misión" y 100, conserva presupuesto 0 y conserva nombre vacío); npm run typecheck pasó con 0 errores; en npm run dev se muestra "Misión: Apagón en el puerto · Presupuesto: 0 créditos" y en DevTools > Network el módulo detalleMision.ts se descarga bajo demanda solo al pulsar "Ver detalle de misión".
+
+Qué aprendí: A separar módulos ES, usar destructuring seguro con `mision ?? {}`, diferenciar nullish coalescing (`??`) frente a `||` para no sobreescribir valores válidos como `0` o `""`, y cargar código bajo demanda mediante `import()` dinámico para evitar descargar módulos innecesarios al inicio.
+
+Pendiente: Aplicar optional chaining (`?.`) sobre datos opcionales de misiones y héroes al integrar la carga real de misiones en el siguiente paso.
 
 ## Módulo 3 · Funciones síncronas y asíncronas
 
