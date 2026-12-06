@@ -74,10 +74,13 @@ Pendiente: Aplicar optional chaining (`?.`) sobre datos opcionales de misiones y
 
 ## Módulo 3 · Funciones síncronas y asíncronas
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: packages/dominio/cargar.ts (cargarJSON), packages/dominio/resumir.ts (resumirEquipo, puntuación síncrona), labs/vite/src/App.tsx (App, useEffect con AbortController y reintento mediante estado intento)
+
+Prueba o captura: Pasaron los 3 casos de prueba de cargarJSON en la plataforma (devuelve JSON en 200, rechaza 404 y propaga AbortSignal a fetch); npm run typecheck pasó con 0 errores; en npm run dev (DevTools > Network) se comprobó la cancelación `(canceled)` en el desmontaje de StrictMode, la carga exitosa 200 de los 18 héroes y el manejo de error con botón Reintentar.
+
+Qué aprendí: A separar la lógica asíncrona de red en un helper genérico con async/await, validar `response.ok` porque fetch no rechaza códigos 404/500 por sí solo, propagar `AbortSignal` para cancelar peticiones en curso sin mostrar errores falsos (`!controller.signal.aborted`), y combinar la carga asíncrona con validación Zod en el `.then()`.
+
+Pendiente: Extraer este efecto a un hook propio e incorporar `Promise.all` para cargar recursos independientes en el paso 9 (Hooks desde cero).
 
 ## Módulo 4 · Hooks desde cero
 
