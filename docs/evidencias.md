@@ -5,23 +5,32 @@ Cada tema necesita implementación y prueba. Este archivo no es una calificació
 ## Módulo 3 · Gestores de paquetes
 
 Archivo y símbolo: docs/instalacion.md, package.json, package-lock.json
+
 Prueba o captura: Se ejecutó node --version (v24.22.0), npm install (generando un único lockfile package-lock.json) y npm run dev, verificando que el catálogo NEXO carga los 18 héroes en el navegador.
+
 Qué aprendí: A justificar la elección del gestor de paquetes, mantener un solo lockfile para evitar inconsistencias entre máquinas y diferenciar npm install de los comandos de instalación reproducible (npm ci, pnpm install --frozen-lockfile, yarn install --immutable).
+
 Pendiente: Verificar npm ci dentro del pipeline de CI en el módulo 6.
 
 ## Módulo 4 · Primer proyecto React y Vite
 
 Archivo y símbolo: labs/vite/src/TarjetaHeroe.tsx (TarjetaHeroe), labs/vite/src/App.tsx (App, estado seleccionado), packages/dominio/tipos.ts (Heroe) 
+
 Prueba o captura: Se ejecutó npm run dev comprobando HMR al editar el título sin recargar la página y la selección del héroe al pulsar Reclutar; luego npm run build (tsc --noEmit + vite build) generó la carpeta dist/ sin errores. 
+
 Qué aprendí: A separar la interfaz en componentes reutilizables pasando datos y callbacks por props, usar useState para reflejar el héroe elegido en pantalla, y diferenciar el servidor de desarrollo de Vite (con HMR instantáneo) del build de producción optimizado en dist/. 
+
 Pendiente: Compartir tipos o componentes con la aplicación Next.js en apps/web cuando se cree en el paso 15 y comparar sus builds.
 
 ## Módulo 3 · TypeScript profundizado
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: packages/dominio/estado.ts (EstadoCarga, esObjeto), packages/dominio/esquemas.ts (heroeSchema, catalogoSchema, fixtureCatalogoInvalido), labs/vite/src/App.tsx (App, probarFixtureInvalido), tsconfig.json (strict: true)
+
+Prueba o captura: npm run typecheck pasó sin errores con strict activado; en npm run dev el catálogo real valida con catalogoSchema.safeParse y al pulsar "Simular catálogo inválido" (con coste como texto "50") Zod lo rechaza y la UI muestra el estado de error con opción Reintentar.
+
+Qué aprendí: A evitar estados imposibles usando una unión discriminada genérica (EstadoCarga), usar un type guard (esObjeto) para datos unknown, y validar respuestas externas en tiempo de ejecución con Zod porque TypeScript solo verifica tipos en compilación.
+
+Pendiente: Agregar pruebas automatizadas para los esquemas de Zod en el paso de testing frontend.
 
 ## Módulo 3 · Funciones flecha y anónimas
 
