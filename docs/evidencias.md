@@ -94,10 +94,13 @@ Pendiente: Conectar `equipoReducer` con `useReducer` y `Context` en el paso 10 (
 
 ## Módulo 5 · Gestión de estado global
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: ackages/dominio/equipoReducer.ts (equipoReducer, Accion), labs/vite/src/App.tsx (App, useReducer, ids, integrantes derivados)
+
+Prueba o captura: Pasaron los 3 grupos de casos de equipoReducer en la plataforma (añade y retira IDs sin mutar, rechaza duplicados y quinto ID, vacía el equipo); npm run typecheck pasó con 0 errores; en npm run dev se comprobó reclutar hasta 4 héroes, retirar individualmente y vaciar el equipo recalculando coste y potencia en vivo.
+
+Qué aprendí: A centralizar las transiciones de estado en un reducer puro (`(estado, accion) => nuevoEstado`) conectado con `useReducer` y `dispatch`, guardando solo los IDs del equipo en estado local y derivando los objetos `integrantes` desde el catálogo remoto (`carga.datos.filter(...)`) para evitar duplicar datos.
+
+Pendiente: Exponer este mismo reducer mediante Context compartido entre catálogo y formación en la app Next.js (paso 15 en adelante) y mantener consistencia al guardar/recargar desde servidor.
 
 ## Módulo 5 · Formatos de intercambio
 

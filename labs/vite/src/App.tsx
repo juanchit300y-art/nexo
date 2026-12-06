@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useReducer, useState } from "react";
 import type { Heroe } from "../../../packages/dominio/tipos";
 import {TarjetaHeroe} from "./TarjetaHeroe" //importo el componente de tarjetaHeroe
 import { type EstadoCarga, esObjeto } from "../../../packages/dominio/estado"; 
@@ -9,6 +9,7 @@ import { reclutar } from "../../../packages/dominio/reclutar";
 import { etiquetaMision } from "../../../packages/dominio/etiqueta";
 import { cargarJSON } from "../../../packages/dominio/cargar";
 import { useCatalogo } from "./useCatalogo";
+import { equipoReducer } from "../../../packages/dominio/equipoReducer";
 
 export function App() {
   const [seleccionado, setSeleccionado] = useState<Heroe | null>(null); //para elegir un heroe
@@ -28,12 +29,13 @@ export function App() {
     }
   }
 
-  // funcion para reclutar -----------------------
-  const [equipo, setEquipo] = useState<Heroe[]>([]); //dice que voy a guardar objetos heroe partiendo de []
+  // funcion para reclutar - con modificaciones para usar equipoReducer ----------------------
+  // ids es el estado actual, y dispatch es la funcion para mandar ordenes al reducer
+  const [ids, dispatch] = useReducer(equipoReducer, []);
   const onReclutar = (heroe: Heroe) => {
-    setSeleccionado(heroe); //me selecciona el heroe par que aparezca como heroe seleccionado
-    setEquipo((actual) => reclutar(actual, heroe)) //y lo agrega al equipo
-  }
+    setSeleccionado(heroe);
+    dispatch({ tipo: "añadir", id: heroe.id });
+  };
 
   //funcion para ver el detalle de la mision con IMPORT DINAMICO ------------------------------ 
   async function abrirDetalleMision() {
@@ -47,8 +49,13 @@ export function App() {
     ? filtrarHeroes(carga.datos, busqueda)
     : [];
 
+  // derivo los integrantes
+  const integrantes = carga.estado === "listo"
+    ? carga.datos.filter((h) => ids.includes(h.id))
+    : [];
+
   // resumen de estadisticas de resumir.ts, que devuelve coste, potencia y roles
-  const resumen = resumirEquipo(carga.estado === "listo" ? carga.datos.slice(0,3) : []);
+  const resumen = resumirEquipo(integrantes);
 
   // etiqueta de una mision
   const etiqueta = etiquetaMision({ nombre: "Apagón en el puerto", presupuesto: 0 });
@@ -56,7 +63,7 @@ export function App() {
   return <main>
     
     <header><p>RETO 04 / MI LABORATORIO</p><h1>NEXO</h1><p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p>
-      <p>Equipo: {equipo.length} / 4</p> {/* es el tamaño del equipo (no puede pasar de 4) */}
+      <p>Equipo: {ids.length} / 4</p> {/* es el tamaño del equipo (no puede pasar de 4) */}
       <p>Misión: {etiqueta.nombre} · Presupuesto: {etiqueta.presupuesto} créditos</p> {/* informacion de la mision */}
       {/* boton para ver el detalle de la mision con una funcion con import DINAMICO */}
       <button onClick={abrirDetalleMision}>Ver detalle de misión</button> {detalleMision && <p>{detalleMision}</p>}
@@ -78,7 +85,19 @@ export function App() {
         onChange={(e) => setBusqueda(e.target.value)}
       />
 
-      <p>{resumen.coste} créditos · {resumen.potencia} de potencia</p>
+      <p>{resumen.coste} créditos · {resumen.potencia} de potencia</p>  {/* resumen del equipo */}
+
+      {/* botones para retirar o vaciar integrantes del equipo */}
+      {integrantes.length > 0 && (
+        <div>
+          {integrantes.map((h) => (
+            <button key={h.id} onClick={() => dispatch({ tipo: "retirar", id: h.id })}>
+              Retirar {h.nombre}
+            </button>
+          ))}
+          <button onClick={() => dispatch({ tipo: "vaciar" })}>Vaciar equipo</button>
+        </div>
+      )}
 
       {/* para que se vea que heroe tengo seleccionado en el momento */}
       {seleccionado && <p>Héroe seleccionado: {seleccionado.nombre}</p>} 
