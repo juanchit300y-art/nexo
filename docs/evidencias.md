@@ -44,10 +44,13 @@ Pendiente: Agregar pruebas unitarias automatizadas para filtrarHeroes en el paso
 
 ## Módulo 3 · Recorrer arrays y objetos
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: packages/dominio/resumir.ts (resumirEquipo), labs/vite/src/App.tsx (App, resumen), labs/vite/src/TarjetaHeroe.tsx (TarjetaHeroe, Object.entries)
+
+Prueba o captura: Pasaron los 3 grupos de casos de resumirEquipo en la plataforma (equipo vacío 0/0, tres héroes coste 90 y potencia 211, roles sin duplicados); npm run typecheck pasó con 0 errores; en npm run dev con los 3 primeros héroes reales muestra "74 créditos · 184 de potencia" y cada ficha renderiza Fuerza, Inteligencia y Velocidad con Object.entries sin duplicar marcado.
+
+Qué aprendí: A combinar reduce para acumular coste y potencia (redondeando con Math.round solo al final), map y Set + Array.from para obtener roles sin duplicados, slice para tomar un subconjunto sin mutar el array, y Object.entries + map para recorrer propiedades de un objeto en JSX sin repetir etiquetas.
+
+Pendiente: Completar find y some/every al validar requisitos de misión y evitar duplicados en el equipo.
 
 ## Módulo 3 · Spread y rest
 

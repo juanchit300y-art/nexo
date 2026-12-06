@@ -4,6 +4,7 @@ import {TarjetaHeroe} from "./TarjetaHeroe" //importo el componente de tarjetaHe
 import { type EstadoCarga, esObjeto } from "../../../packages/dominio/estado"; 
 import { catalogoSchema, fixtureCatalogoInvalido } from "../../../packages/dominio/esquemas";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar"; //funcion para filtrar heroes
+import { resumirEquipo } from "../../../packages/dominio/resumir";
 
 export function App() {
   const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({ estado: "cargando" });
@@ -44,6 +45,9 @@ export function App() {
     ? filtrarHeroes(carga.datos, busqueda)
     : [];
 
+  // resumen de estadisticas de resumir.ts, que devuelve coste, potencia y roles
+  const resumen = resumirEquipo(carga.estado === "listo" ? carga.datos.slice(0,3) : []);
+
   return <main>
     <header><p>RETO 04 / MI LABORATORIO</p><h1>NEXO</h1><p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p></header>
     
@@ -60,6 +64,8 @@ export function App() {
         value={busqueda}
         onChange={(e) => setBusqueda(e.target.value)}
       />
+
+      <p>{resumen.coste} créditos · {resumen.potencia} de potencia</p>
 
       {/* para que se vea que heroe tengo seleccionado en el momento */}
       {seleccionado && <p>Héroe seleccionado: {seleccionado.nombre}</p>} 
