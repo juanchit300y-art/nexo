@@ -104,10 +104,13 @@ Pendiente: Exponer este mismo reducer mediante Context compartido entre catálog
 
 ## Módulo 5 · Formatos de intercambio
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: packages/dominio/filtros.ts (serializarFiltros), labs/vite/src/App.tsx (App, consulta, enlace, inicialización de busqueda desde window.location.search), packages/dominio/esquemas.ts (catalogoSchema para JSON)
+
+Prueba o captura: Pasaron los 3 casos de prueba de serializarFiltros en la plataforma (conserva ñ, espacios y & al decodificar; incluye nombre y rol; admite filtros vacíos); npm run typecheck pasó con 0 errores; en npm run dev al abrir el enlace "Compartir filtros" en otra pestaña se conserva la consulta codificada en la URL y se restaura el filtro en el buscador automáticamente.
+
+Qué aprendí: A usar `URLSearchParams` para serializar y leer filtros compartibles sin concatenar texto manualmente (evitando que caracteres como `&`, espacios o `ñ` rompan la URL), diferenciando el uso de JSON (recursos estructurados validados con Zod) frente a `URLSearchParams` (estado compartible en la URL, con límite de longitud y solo pares texto) y `FormData` (formularios y archivos).
+
+Pendiente: Aplicar `FormData` y validación en cliente/servidor en el paso de formularios complejos, y filtrar también por rol en la app Next.js.
 
 ## Módulo 4 · Componentes UI modernos
 

@@ -10,10 +10,21 @@ import { etiquetaMision } from "../../../packages/dominio/etiqueta";
 import { cargarJSON } from "../../../packages/dominio/cargar";
 import { useCatalogo } from "./useCatalogo";
 import { equipoReducer } from "../../../packages/dominio/equipoReducer";
+import { serializarFiltros } from "../../../packages/dominio/filtros";
 
 export function App() {
   const [seleccionado, setSeleccionado] = useState<Heroe | null>(null); //para elegir un heroe
-  const [busqueda, setBusqueda] = useState(""); //guarda lo que el usuario escribe en la busqueda
+  // guarda la busqueda del usuario - el nombre
+  // si abre de otra pestaña arranca con ese texto ya puesto
+  const [busqueda, setBusqueda] = useState(
+    () => new URLSearchParams(window.location.search).get("nombre") ?? ""
+  );
+
+  // pedazo del enlace con los filtros con el nombre
+  const consulta = serializarFiltros(busqueda, "");
+  // enlace construido con la consulta
+  const enlace = `${window.location.pathname}?${consulta}`; 
+
   const [detalleMision, setDetalleMision] = useState<string | null>(null); //para el detalle de la mision que se importa dinamicamente
 
   // la descarga del catalogo usando useCatalogo.ts
@@ -84,6 +95,8 @@ export function App() {
         value={busqueda}
         onChange={(e) => setBusqueda(e.target.value)}
       />
+      {/* hace que el filtro de la busqueda aparezca en la URL */}
+      <a href={enlace}>Compartir filtros</a>
 
       <p>{resumen.coste} créditos · {resumen.potencia} de potencia</p>  {/* resumen del equipo */}
 
