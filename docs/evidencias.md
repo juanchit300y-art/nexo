@@ -84,10 +84,13 @@ Pendiente: Extraer este efecto a un hook propio e incorporar `Promise.all` para 
 
 ## Módulo 4 · Hooks desde cero
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: labs/vite/src/useCatalogo.ts (useCatalogo), labs/vite/src/App.tsx (App, consumo de useCatalogo y reintentar)
+
+Prueba o captura: npm run typecheck pasó con 0 errores; en npm run dev el hook gestiona carga, validación con Zod y reintento sin recargar la página (probado con "Simular catálogo inválido" + "Reintentar"), y en DevTools > Network se observó la petición `(canceled)` al desmontarse el efecto mediante `controller.abort()`.
+
+Qué aprendí: A encapsular lógica con estado y efectos (`useState`, `useEffect` y limpieza con `AbortController`) en un hook propio (`useCatalogo`), desacoplando la carga de datos de la interfaz en `App.tsx` y controlando el reintento con la dependencia `[url, intento]`. No se agregó memoización prematura (`useMemo`/`useCallback`) porque con 18 héroes no hay cuello de botella medido.
+
+Pendiente: Conectar `equipoReducer` con `useReducer` y `Context` en el paso 10 (Gestión de estado global).
 
 ## Módulo 5 · Gestión de estado global
 

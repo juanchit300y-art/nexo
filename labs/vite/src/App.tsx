@@ -8,13 +8,17 @@ import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { reclutar } from "../../../packages/dominio/reclutar";
 import { etiquetaMision } from "../../../packages/dominio/etiqueta";
 import { cargarJSON } from "../../../packages/dominio/cargar";
+import { useCatalogo } from "./useCatalogo";
 
 export function App() {
-  const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({ estado: "cargando" });
-  const [intento, setIntento] = useState(0);
   const [seleccionado, setSeleccionado] = useState<Heroe | null>(null); //para elegir un heroe
   const [busqueda, setBusqueda] = useState(""); //guarda lo que el usuario escribe en la busqueda
   const [detalleMision, setDetalleMision] = useState<string | null>(null); //para el detalle de la mision que se importa dinamicamente
+
+  // la descarga del catalogo usando useCatalogo.ts
+  const apiUrl = (import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1") + "/catalogo";
+  const { carga, setCarga, reintentar } = useCatalogo(apiUrl);
+
 
   // funcion para simular un fixture invalido como se comportaria el Zod ---------------
   function probarFixtureInvalido() {
@@ -37,26 +41,6 @@ export function App() {
     setDetalleMision(modulo.obtenerDetalleMision(etiqueta.nombre, etiqueta.presupuesto));
   }
 
-
-  useEffect(() => {
-
-    const controller = new AbortController();
-    const url = import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1"; //para cargarJSON
-    setCarga({ estado: "cargando" });
-    
-    cargarJSON<unknown>(url + "/catalogo", controller.signal)
-
-      // antes solo miraba si datos.heroes era un array, ahora valido todo el contenido con safeParse
-      .then((datos: unknown) => { 
-        if (!esObjeto(datos)) throw new Error("Respuesta inválida");
-        const validado = catalogoSchema.safeParse(datos);
-        if (!validado.success) throw new Error("Catálogo inválido");
-        setCarga({ estado: "listo", datos: validado.data.heroes }); 
-      })
-
-      .catch(e => { if (!controller.signal.aborted) setCarga({ estado: "error", mensaje: String(e) }); })
-    return () => controller.abort();
-  }, [intento]);
 
   // lista de heroes filtrados por BUSQUEDA
   const heroesFiltrados = carga.estado === "listo"
@@ -81,7 +65,9 @@ export function App() {
     {/* el botón para simular un fixture invalido por el ZOD (carga el fixture invalido y el zod lo valida y lanza el error)*/}
     <button onClick={probarFixtureInvalido}>Simular catálogo inválido</button>
     
-    {carga.estado === "cargando" ? <p role="status">Buscando héroes…</p> : carga.estado === "error" ? <div role="alert"><p>{carga.mensaje}</p><button onClick={() => setIntento(n => n + 1)}>Reintentar</button></div> : <>
+    {carga.estado === "cargando" ? <p role="status">Buscando héroes…</p> : carga.estado === "error" ? <div role="alert"><p>{carga.mensaje}</p>
+    {/* si hay un error deja el boton reintentar peoveniente de useCatalogo */}
+    <button onClick={reintentar}>Reintentar</button></div> : <>
       <h2>{heroesFiltrados.length} héroes disponibles</h2>
       
       {/* campo para la busqueda */}
