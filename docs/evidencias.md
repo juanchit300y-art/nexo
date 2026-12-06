@@ -11,10 +11,10 @@ Pendiente: Verificar npm ci dentro del pipeline de CI en el módulo 6.
 
 ## Módulo 4 · Primer proyecto React y Vite
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: labs/vite/src/TarjetaHeroe.tsx (TarjetaHeroe), labs/vite/src/App.tsx (App, estado seleccionado), packages/dominio/tipos.ts (Heroe) 
+Prueba o captura: Se ejecutó npm run dev comprobando HMR al editar el título sin recargar la página y la selección del héroe al pulsar Reclutar; luego npm run build (tsc --noEmit + vite build) generó la carpeta dist/ sin errores. 
+Qué aprendí: A separar la interfaz en componentes reutilizables pasando datos y callbacks por props, usar useState para reflejar el héroe elegido en pantalla, y diferenciar el servidor de desarrollo de Vite (con HMR instantáneo) del build de producción optimizado en dist/. 
+Pendiente: Compartir tipos o componentes con la aplicación Next.js en apps/web cuando se cree en el paso 15 y comparar sus builds.
 
 ## Módulo 3 · TypeScript profundizado
 
