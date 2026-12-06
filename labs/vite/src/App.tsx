@@ -6,14 +6,16 @@ import { catalogoSchema, fixtureCatalogoInvalido } from "../../../packages/domin
 import { filtrarHeroes } from "../../../packages/dominio/filtrar"; //funcion para filtrar heroes
 import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { reclutar } from "../../../packages/dominio/reclutar";
+import { etiquetaMision } from "../../../packages/dominio/etiqueta";
 
 export function App() {
   const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({ estado: "cargando" });
   const [intento, setIntento] = useState(0);
   const [seleccionado, setSeleccionado] = useState<Heroe | null>(null); //para elegir un heroe
   const [busqueda, setBusqueda] = useState(""); //guarda lo que el usuario escribe en la busqueda
+  const [detalleMision, setDetalleMision] = useState<string | null>(null); //para el detalle de la mision que se importa dinamicamente
 
-  // funcion para simular un fixture invalido como se comportaria el Zod
+  // funcion para simular un fixture invalido como se comportaria el Zod ---------------
   function probarFixtureInvalido() {
     const validado = catalogoSchema.safeParse(fixtureCatalogoInvalido);
     if (!validado.success) {
@@ -27,6 +29,13 @@ export function App() {
     setSeleccionado(heroe); //me selecciona el heroe par que aparezca como heroe seleccionado
     setEquipo((actual) => reclutar(actual, heroe)) //y lo agrega al equipo
   }
+
+  //funcion para ver el detalle de la mision con IMPORT DINAMICO ------------------------------ 
+  async function abrirDetalleMision() {
+    const modulo = await import("./detalleMision");
+    setDetalleMision(modulo.obtenerDetalleMision(etiqueta.nombre, etiqueta.presupuesto));
+  }
+
 
   useEffect(() => {
 
@@ -56,9 +65,17 @@ export function App() {
   // resumen de estadisticas de resumir.ts, que devuelve coste, potencia y roles
   const resumen = resumirEquipo(carga.estado === "listo" ? carga.datos.slice(0,3) : []);
 
+  // etiqueta de una mision
+  const etiqueta = etiquetaMision({ nombre: "Apagón en el puerto", presupuesto: 0 });
+
   return <main>
-    {/* Equipo: {equipo.length} es el tamaño del equipo (no puede pasar de 4) */}
-    <header><p>RETO 04 / MI LABORATORIO</p><h1>NEXO</h1><p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p><p>Equipo: {equipo.length} / 4</p></header>
+    
+    <header><p>RETO 04 / MI LABORATORIO</p><h1>NEXO</h1><p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p>
+      <p>Equipo: {equipo.length} / 4</p> {/* es el tamaño del equipo (no puede pasar de 4) */}
+      <p>Misión: {etiqueta.nombre} · Presupuesto: {etiqueta.presupuesto} créditos</p> {/* informacion de la mision */}
+      {/* boton para ver el detalle de la mision con una funcion con import DINAMICO */}
+      <button onClick={abrirDetalleMision}>Ver detalle de misión</button> {detalleMision && <p>{detalleMision}</p>}
+    </header>
     
     {/* el botón para simular un fixture invalido por el ZOD (carga el fixture invalido y el zod lo valida y lanza el error)*/}
     <button onClick={probarFixtureInvalido}>Simular catálogo inválido</button>
