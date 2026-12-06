@@ -54,10 +54,13 @@ Pendiente: Completar find y some/every al validar requisitos de misión y evitar
 
 ## Módulo 3 · Spread y rest
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: packages/dominio/reclutar.ts (reclutar, sumarCreditos), labs/vite/src/App.tsx (App, estado equipo y onReclutar)
+
+Prueba o captura: Pasaron los 3 grupos de casos en la plataforma (añadir héroe sin mutar el array original, rechazar duplicados y quinto integrante, sumarCreditos(20, 30, 40) = 90); npm run typecheck pasó con 0 errores; en npm run dev el contador "Equipo: X / 4" sube hasta 4 y no duplica héroes repetidos.
+
+Qué aprendí: La diferencia entre spread (`[...equipo, heroe]`) para copiar y actualizar estado de forma inmutable en React sin usar `.push()`, y rest (`...costes: number[]`) para agrupar argumentos variables en un array y agregarlos con `.reduce()`, además de usar la forma funcional `setEquipo(actual => ...)` para leer siempre el estado más reciente.
+
+Pendiente: Incluir una prueba unitaria automatizada con Vitest que detecte mutaciones accidentales (por ejemplo con `Object.freeze`) en el paso de testing frontend.
 
 ## Módulo 3 · JavaScript moderno
 

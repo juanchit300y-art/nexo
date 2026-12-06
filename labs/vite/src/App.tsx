@@ -5,6 +5,7 @@ import { type EstadoCarga, esObjeto } from "../../../packages/dominio/estado";
 import { catalogoSchema, fixtureCatalogoInvalido } from "../../../packages/dominio/esquemas";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar"; //funcion para filtrar heroes
 import { resumirEquipo } from "../../../packages/dominio/resumir";
+import { reclutar } from "../../../packages/dominio/reclutar";
 
 export function App() {
   const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({ estado: "cargando" });
@@ -18,6 +19,13 @@ export function App() {
     if (!validado.success) {
       setCarga({ estado: "error", mensaje: "Catálogo inválido: coste debe ser número" });
     }
+  }
+
+  // funcion para reclutar -----------------------
+  const [equipo, setEquipo] = useState<Heroe[]>([]); //dice que voy a guardar objetos heroe partiendo de []
+  const onReclutar = (heroe: Heroe) => {
+    setSeleccionado(heroe); //me selecciona el heroe par que aparezca como heroe seleccionado
+    setEquipo((actual) => reclutar(actual, heroe)) //y lo agrega al equipo
   }
 
   useEffect(() => {
@@ -49,7 +57,8 @@ export function App() {
   const resumen = resumirEquipo(carga.estado === "listo" ? carga.datos.slice(0,3) : []);
 
   return <main>
-    <header><p>RETO 04 / MI LABORATORIO</p><h1>NEXO</h1><p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p></header>
+    {/* Equipo: {equipo.length} es el tamaño del equipo (no puede pasar de 4) */}
+    <header><p>RETO 04 / MI LABORATORIO</p><h1>NEXO</h1><p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p><p>Equipo: {equipo.length} / 4</p></header>
     
     {/* el botón para simular un fixture invalido por el ZOD (carga el fixture invalido y el zod lo valida y lanza el error)*/}
     <button onClick={probarFixtureInvalido}>Simular catálogo inválido</button>
@@ -74,7 +83,7 @@ export function App() {
         <TarjetaHeroe
           key={heroe.id}
           heroe={heroe}
-          onReclutar={setSeleccionado}
+          onReclutar={onReclutar}
         />
       ))}
       </div>
