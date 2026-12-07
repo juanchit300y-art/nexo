@@ -144,10 +144,13 @@ Pendiente: Ejecutar las pruebas de componentes con `@testing-library/react` y el
 
 ## Módulo 4 · Meta-frameworks
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: apps/web/components/EnlaceHeroe.tsx (rutaHeroe, EnlaceHeroe), apps/web/app/layout.tsx, apps/web/app/loading.tsx (Cargando), apps/web/app/error.tsx (ErrorPagina), apps/web/app/not-found.tsx (NoEncontrado), apps/web/app/catalogo/page.tsx (Catalogo), apps/web/app/heroes/[id]/page.tsx (ExpedienteHeroe)
+
+Prueba o captura: Pasaron los 3 grupos de casos de rutaHeroe/EnlaceHeroe en la plataforma (distintos IDs, rechaza cero/negativos/decimales, renderiza enlace con nombre y destino); `tsc --noEmit` en apps/web pasó con 0 errores; en `http://localhost:3000` se verificó la navegación /catalogo → /heroes/1, la recarga directa de /heroes/1 y la pantalla 404 (not-found.tsx) en /heroes/0 y rutas inexistentes.
+
+Qué aprendí:Cómo funciona el App Router de Next.js con rutas por carpetas, rutas dinámicas (`[id]`), navegación sin recarga con `next/link` y archivos especiales (`layout.tsx`, `loading.tsx`, `error.tsx` con `"use client"` y `reset()`, y `not-found.tsx` con `notFound()`). Decisión de arquitectura: elegimos Next.js frente a Astro o Vite SPA porque NEXO combina catálogo SSR/RSC, rutas dinámicas, sesiones autenticadas, Server Actions y estado interactivo de formación de equipos en un mismo meta-framework React.
+
+Pendiente: Reemplazar los marcadores `<Pendiente>` con carga en servidor (paso 16), consumo REST v2 (pasos 17–18), sesiones (paso 19) y tokens globales (pasos 30–36).
 
 ## Módulo 4 · Arquitecturas de rendering
 
