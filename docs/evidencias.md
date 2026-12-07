@@ -114,10 +114,13 @@ Pendiente: Aplicar `FormData` y validación en cliente/servidor en el paso de fo
 
 ## Módulo 4 · Componentes UI modernos
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: labs/vite/src/EstadoCatalogo.tsx (EstadoCatalogo, Props), labs/vite/src/TarjetaHeroe.tsx (TarjetaHeroe), labs/vite/src/App.tsx (App, integración de EstadoCatalogo con onReintentar y onSeleccionar)
+
+Prueba o captura: Pasaron los 3 grupos de casos de EstadoCatalogo en la plataforma (carga y error accesibles con role="status" y role="alert", lista vacía "Sin héroes" y nombres recibidos, callbacks Reintentar y seleccionar); npm run typecheck pasó con 0 errores; en npm run dev se comprobaron los 4 estados (cargando, error con Reintentar, vacío al buscar un texto inexistente y selección por ratón y teclado con Tab + Enter).
+
+Qué aprendí: A encapsular los estados visuales y accesibles de un catálogo (carga, error, vacío y lista) en un componente reutilizable con retornos tempranos, usando atributos ARIA (`role="status"` y `role="alert"`) y botones nativos (`<button type="button">`) para garantizar navegación por teclado y foco.
+
+Pendiente: Construir los tokens globales de diseño (pasos 30–36), diálogo y responsive completo a 360, 768 y 1440 px en la aplicación Next.js.
 
 ## Módulo 3 · Tooling y flujo de desarrollo
 

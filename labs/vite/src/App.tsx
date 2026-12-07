@@ -11,6 +11,7 @@ import { cargarJSON } from "../../../packages/dominio/cargar";
 import { useCatalogo } from "./useCatalogo";
 import { equipoReducer } from "../../../packages/dominio/equipoReducer";
 import { serializarFiltros } from "../../../packages/dominio/filtros";
+import { EstadoCatalogo } from "./EstadoCatalogo";
 
 export function App() {
   const [seleccionado, setSeleccionado] = useState<Heroe | null>(null); //para elegir un heroe
@@ -82,6 +83,18 @@ export function App() {
     
     {/* el botón para simular un fixture invalido por el ZOD (carga el fixture invalido y el zod lo valida y lanza el error)*/}
     <button onClick={probarFixtureInvalido}>Simular catálogo inválido</button>
+
+    {/* conectamos las 5 props de EstadoCatalogo - aparecen como botones con todos los heroes*/}
+    <EstadoCatalogo
+      estado={carga.estado}
+      heroes={heroesFiltrados}
+      error={carga.estado === "error" ? carga.mensaje : undefined}
+      onReintentar={reintentar}
+      onSeleccionar={(id) => {
+        const encontrado = heroesFiltrados.find((h) => h.id === id);
+        if (encontrado) onReclutar(encontrado);
+      }}
+    />
     
     {carga.estado === "cargando" ? <p role="status">Buscando héroes…</p> : carga.estado === "error" ? <div role="alert"><p>{carga.mensaje}</p>
     {/* si hay un error deja el boton reintentar peoveniente de useCatalogo */}
