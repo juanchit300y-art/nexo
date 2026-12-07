@@ -134,10 +134,13 @@ Pendiente: Documentar la evidencia de revisión de un PR y alias de rutas al ava
 
 ## Módulo 3 · Testing frontend
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: tests/equipo.contrato.ts (probarReducer), tests/equipo.test.ts (suite equipoReducer con Vitest), tests/e2e/recorrido.spec.ts (plantilla E2E Playwright)
+
+Prueba o captura: Pasaron los 3 grupos de casos de probarReducer en la plataforma (acepta un reducer correcto y rechaza implementaciones con duplicados, quinto integrante, mutación, retirada o vaciado defectuosos); en VS Code `npm test` (vitest run) ejecutó tests/equipo.test.ts con 4/4 pruebas en verde y `npm run typecheck` pasó con 0 errores.
+
+Qué aprendí: A escribir pruebas unitarias que validan tanto los casos felices como los casos límite y la inmutabilidad (conservando una copia del estado previo y comprobando que la referencia y su contenido no muten), usando Vitest en modo no-interactivo (`vitest run`) separado de las pruebas E2E de Playwright.
+
+Pendiente: Ejecutar las pruebas de componentes con `@testing-library/react` y el recorrido E2E completo con Playwright (incluyendo el caso negativo de autorización) una vez levantada la app Next.js en apps/web.
 
 ## Módulo 4 · Meta-frameworks
 
