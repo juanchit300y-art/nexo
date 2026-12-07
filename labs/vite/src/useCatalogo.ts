@@ -5,15 +5,19 @@ import { esObjeto, type EstadoCarga } from "../../../packages/dominio/estado";
 import type { Heroe } from "../../../packages/dominio/tipos";
 
 export function useCatalogo(url: string) {
-  const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({ estado: "cargando" });
+  const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({
+    estado: "cargando",
+  });
   const [intento, setIntento] = useState(0);
 
   // Función que el componente puede llamar para volver a pedir los datos sin recargar la página
-  const reintentar = () => setIntento((n) => n + 1);
+  const reintentar = () => {
+    setCarga({ estado: "cargando" });
+    setIntento((n) => n + 1);
+  };
 
   useEffect(() => {
     const controller = new AbortController();
-    setCarga({ estado: "cargando" });
 
     cargarJSON<unknown>(url, controller.signal)
       .then((datos) => {

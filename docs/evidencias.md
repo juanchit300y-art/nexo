@@ -124,10 +124,13 @@ Pendiente: Construir los tokens globales de diseño (pasos 30–36), diálogo y 
 
 ## Módulo 3 · Tooling y flujo de desarrollo
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: package.json (scripts dev, build, typecheck, lint, format:check, test), eslint.config.js, .prettierrc, .prettierignore, vitest.config.js, .env.example
+
+Prueba o captura: Pasaron los 3 casos de package.json en la plataforma (JSON válido con seis scripts, tests sin modo watch con vitest run, build encadenado con tsc --noEmit && vite build); en VS Code pasaron en verde npm run lint, npm run format:check, npm run typecheck, npm test y npm run build tras corregir imports sin usar en App.tsx, setState síncrono en useCatalogo.ts y excluir tests/e2e en Vitest.
+
+Qué aprendí: A configurar un flujo de calidad automatizado con ESLint, Prettier, TypeScript y Vitest mediante scripts reproducibles en package.json, evitando que errores de tipos o de lint lleguen al build y separando variables de entorno sin secretos en .env.example.
+
+Pendiente: Documentar la evidencia de revisión de un PR y alias de rutas al avanzar a la aplicación Next.js y CI/CD.
 
 ## Módulo 3 · Testing frontend
 

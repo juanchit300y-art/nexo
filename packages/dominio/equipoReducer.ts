@@ -10,17 +10,17 @@ export function equipoReducer(estado: number[], accion: Accion): number[] {
       if (estado.length >= 4 || estado.includes(accion.id)) {
         return estado;
       }
-    // si no añade al integrante
+      // si no añade al integrante
       return [...estado, accion.id];
-    
+
     // devuelve una lista con los integrantes anteriores menos el que coincida con el que quiero eliminar
     case "retirar":
       return estado.filter((id) => id !== accion.id);
-    
+
     // devuelve list avacia
     case "vaciar":
       return [];
-    
+
     // por si meten un valor no determinado
     default:
       return estado;
