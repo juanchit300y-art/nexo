@@ -284,7 +284,10 @@ Pendiente: Completar la integración visual de los marcadores <Pendiente> restan
 
 ## Módulo 6 · Profesionalización frontend
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: packages/dominio/revisarEntrega.ts (revisarEntrega, Evidencia), docs/evidencias.md, docs/demostracion.md, docs/instalacion.md, docs/despliegue.md, docs/ia.md, README.md 
+
+Prueba o captura: Pasaron los 3 grupos de casos de revisarEntrega en la plataforma (detecta pasos ausentes y campos vacíos, marca duplicados y ordena faltantes, 29 evidencias completas producen lista: true); npm run typecheck, npm test y npm run build pasan sin errores y las 29 secciones de docs/evidencias.md están completas. 
+
+Qué aprendí: A organizar una entrega profesional verificable: historial de commits atómicos, matriz de 29 evidencias trazables a archivos y pruebas reales, guion de sustentación de cinco minutos y documentación ejecutable (instalación, despliegue, IA y rollback). 
+
+Pendiente: Completar los pasos 30–36 de tokens CSS, reemplazar los <Pendiente> restantes en apps/web y actualizar README.md con la URL final de producción.

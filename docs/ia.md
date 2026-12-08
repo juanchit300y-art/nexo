@@ -15,7 +15,7 @@ Revisión (motivo de rechazo):
 Corrección y prueba: Se implementó packages/dominio/normalizarIds.ts con Array.isArray, typeof === "number", Number.isInteger(item) && item > 0 y Set, verificado con tests/normalizarIds.test.ts (npx vitest run).
 
 
-## Uso 2 - serializarFiltros (packages/dominio/filtros.ts) ------------------------
+## Uso 2 - serializarFiltros (packages/dominio/filtros.ts) ----------------------
 
 Prompt: "Implementa serializarFiltros(nombre, rol) usando URLSearchParams para conservar caracteres especiales."
 
@@ -26,7 +26,7 @@ Revisión: Al probar el caso de filtros vacíos ("", ""), params.get("nombre") d
 Corrección y prueba: Se simplificó a new URLSearchParams({ nombre, rol }).toString() conservando ambas claves y superando los 3 grupos de casos del paso 11.
 
 
-## Uso 3 - Manejo de errores de la API v2 (apps/web/lib/servicios.ts) -----------------
+## Uso 3 - Manejo de errores de la API v2 (apps/web/lib/servicios.ts) -----------
 
 Prompt: "Crea un helper para leer respuestas HTTP de la API v2 y propagar status y mensaje de error."
 
