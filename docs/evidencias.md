@@ -204,10 +204,13 @@ Pendiente: Integrar los puestos del equipo con `EquipoContext` y la validación 
 
 ## Módulo 5 · APIs type-safe
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: apps/web/lib/respuestaEquipo.ts (Equipo, esEquipo, interpretarEquipo), apps/web/components/FormularioEquipo.tsx (FormularioEquipo, validación de respuesta de crearEquipo)
+
+Prueba o captura: Pasaron los 3 grupos de casos de respuestaEquipo.ts en la plataforma (valida todos los campos y números finitos, rechaza null/campos ausentes/tipos alterados como id string, resultado discriminado conserva el equipo); `tsc --noEmit` en `apps/web` pasó con 0 errores; en `/formacion/1` la respuesta de `crearEquipo` se valida con `interpretarEquipo` antes de renderizar, distinguiendo errores de formato de errores HTTP o de red.
+
+Qué aprendí: A validar respuestas externas en tiempo de ejecución mediante un type guard (`valor is Equipo`) con narrowing estricto (`Number.isInteger`, `Number.isFinite`) y devolver un resultado discriminado (`{ ok: true; equipo } | { ok: false; error }`) en lugar de silenciar a TypeScript con casts `as`.
+
+Pendiente: Aplicar `interpretarEquipo` también al listar equipos en `/equipos` al conectar la vista completa de Mis equipos.
 
 ## Módulo 5 · GraphQL
 

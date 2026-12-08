@@ -7,6 +7,7 @@ import { z } from "zod";
 import { equipoSchema } from "../lib/formulario";
 import { crearEquipo } from "../lib/operaciones";
 import { useSesion } from "../context/sesion";
+import { interpretarEquipo } from "../lib/respuestaEquipo";
 
 type DatosFormulario = z.infer<typeof equipoSchema>;
 
@@ -50,8 +51,16 @@ export function FormularioEquipo() {
       return;
     }
     try {
-      const creado = (await crearEquipo(sesion.token, datos)) as { id?: number; nombre?: string };
-      setMensajeOk(`Equipo "${creado.nombre ?? datos.nombre}" guardado (ID ${creado.id ?? "?"}).`);
+        const respuesta = await crearEquipo(sesion.token, datos);
+        const interpretado = interpretarEquipo(respuesta);
+        if (!interpretado.ok) {
+        setErrorServidor(`Error de formato: ${interpretado.error}`);
+        return;
+        }
+        const { equipo } = interpretado;
+        setMensajeOk(
+        `Equipo "${equipo.nombre}" guardado (ID ${equipo.id} · coste ${equipo.coste} · potencia ${equipo.potencia}).`
+        );
     } catch (err) {
       setErrorServidor(err instanceof Error ? err.message : "Error al guardar el equipo");
     }
