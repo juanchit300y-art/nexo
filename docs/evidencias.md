@@ -264,10 +264,13 @@ Pendiente: Mantener actualizado docs/ia.md si se incorporan nuevas asistencias d
 
 ## Módulo 6 · CI/CD y DevOps
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: .github/workflows/ci.yml (workflow Calidad, job verificar) 
+
+Prueba o captura: Pasaron los 3 grupos de casos del YAML en la plataforma (eventos push/pull_request y job verificar, checkout@v4 y setup-node@v4 antes de instalar, cinco comandos en orden sin ignorar errores); en GitHub Actions se ejecuta el pipeline completo incluyendo apps/web y labs/signals. 
+
+Qué aprendí: A automatizar la verificación de calidad en cada push y pull request con GitHub Actions usando instalación reproducible (npm ci), lint, typecheck, test -- --run y build en pasos secuenciales que bloquean la integración si cualquiera falla. 
+
+Pendiente: Vincular el despliegue de Vercel al pipeline y conservar el enlace de una ejecución roja y una verde en GitHub Actions.
 
 ## Módulo 6 · Despliegue en producción
 
