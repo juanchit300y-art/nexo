@@ -274,10 +274,13 @@ Pendiente: Vincular el despliegue de Vercel al pipeline y conservar el enlace de
 
 ## Módulo 6 · Despliegue en producción
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: scripts/comprobarPublicacion.ts (comprobarPublicacion, consultarStatus), docs/despliegue.md, apps/web/lib/config.ts (API_NEXO) 
+
+Prueba o captura: Pasaron los 3 grupos de casos de comprobarPublicacion en la plataforma (consulta ambas URLs sin duplicar barras, 200/200 produce lista: true, 404 o red produce lista: false conservando la otra respuesta); apps/web se desplegó en Vercel con HTTPS en https://nexo-kohl-nine.vercel.app y variable NEXT_PUBLIC_NEXO_API; la prueba de humo devolvió { lista: true, frontend: 200, api: 200 } y se comprobaron rutas directas (/catalogo, /heroes/1, /formacion/1). 
+
+Qué aprendí: A desplegar un subproyecto Next.js dentro de un monorepo configurando Root Directory (apps/web) y variables de entorno públicas por ambiente, automatizar un smoke test paralelo con Promise.all tolerante a fallos de red individuales, y documentar un procedimiento de Instant Rollback en Vercel. 
+
+Pendiente: Completar la integración visual de los marcadores <Pendiente> restantes y correr la prueba E2E de Playwright contra la URL publicada tras los pasos 29–36.
 
 ## Módulo 6 · Profesionalización frontend
 
