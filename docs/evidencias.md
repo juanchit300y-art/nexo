@@ -194,10 +194,13 @@ Pendiente: Conectar la vista de `/coordinacion` para rol `coordinador` y probar 
 
 ## Módulo 5 · Formularios complejos
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: apps/web/lib/formulario.ts (equipoSchema, leerFormulario), apps/web/components/FormularioEquipo.tsx (FormularioEquipo con useForm y zodResolver), apps/web/components/PanelEquipo.tsx (PanelEquipo)
+
+Prueba o captura: Pasaron los 3 grupos de casos de formulario.ts en la plataforma (recorta nombre y convierte IDs de FormData con getAll, rechaza límites e IDs repetidos, entrega resultado discriminado de Zod); `tsc --noEmit` en `apps/web` pasó con 0 errores; en `http://localhost:3000/formacion/1` se probaron validaciones por campo (nombre corto, IDs repetidos, añadir/quitar integrantes) y el guardado real contra `POST /equipos` mostrando errores o confirmación del servidor.
+
+Qué aprendí: A combinar `FormData.getAll()` con un esquema Zod (`trim`, `min`, `max`, `int`, `positive` y `.refine` con `Set` para unicidad), y a conectar ese mismo esquema con React Hook Form mediante `zodResolver` para mostrar errores por campo, manejar puestos dinámicos y evitar enviar payloads inválidos al servidor.
+
+Pendiente: Integrar los puestos del equipo con `EquipoContext` y la validación cruzada de presupuesto/roles de la misión al completar `/formacion/[id]`.
 
 ## Módulo 5 · APIs type-safe
 
