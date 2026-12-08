@@ -164,10 +164,13 @@ Pendiente: Completar la página SSG de información/portada y conectar el planif
 
 ## Módulo 5 · Servicios web
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: apps/web/lib/servicios.ts (obtenerHeroes, obtenerHeroe, crearEquipo, EntradaEquipo, leerRespuesta), apps/web/lib/config.ts (API_NEXO), apps/web/app/heroes/[id]/page.tsx (ExpedienteHeroe)
+
+Prueba o captura: Pasaron los 3 grupos de casos de servicios.ts en la plataforma (GET paginado conservando count/next/previous/results, GET detalle con ID recibido, POST /equipos con Content-Type y Authorization Bearer propagando HTTP y red); `tsc --noEmit` y `npm run build` en `apps/web` pasaron sin errores; en `http://localhost:3000/heroes/1` se carga el expediente real desde la API v2 y `/heroes/999` dispara `notFound()` al recibir 404.
+
+Qué aprendí: A centralizar las llamadas HTTP en una capa de servicios diferenciando métodos de lectura públicos (`GET /heroes?pagina=...` y `GET /heroes/{id}`) de escrituras autenticadas (`POST /equipos` con `Content-Type: application/json`, `Authorization: Bearer <token>` y `JSON.stringify(datos)`), y a normalizar el manejo de errores leyendo `error.mensaje` de la API con su `status` numérico.
+
+Pendiente: Completar el resto del CRUD de equipos y asignaciones en el paso 18 (REST API) y conectar `crearEquipo` al formulario autenticado en los pasos 19–20.
 
 ## Módulo 5 · REST API
 

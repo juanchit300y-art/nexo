@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Pendiente } from "../../../components/Pendiente";
 import { notFound } from "next/navigation";
+import { obtenerHeroe } from "../../../lib/servicios";
+import type { Heroe } from "../../../../../packages/dominio/tipos";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -13,15 +14,38 @@ export default async function ExpedienteHeroe({ params }: Props) {
   if (!Number.isInteger(numeroId) || numeroId <= 0) {
     notFound();
   }
+
+  let heroe: Heroe;
+  try {
+    heroe = (await obtenerHeroe(numeroId)) as Heroe;
+  } catch (e) {
+    const err = e as Error & { status?: number };
+    if (err.status === 404) {
+      notFound();
+    }
+    throw e;
+  }
+
+  const estadisticas = {
+    Fuerza: heroe.fuerza,
+    Inteligencia: heroe.inteligencia,
+    Velocidad: heroe.velocidad,
+  };
+
   return (
     <main className="pagina">
       <Link href="/catalogo">← Volver al catálogo</Link>
-      <h1>Expediente {id}</h1>
-      <Pendiente pasos={[15, 17, 5]} titulo="Datos del héroe">
-        Consulta obtenerHeroe(Number(id)) (paso 17). Si el id no es válido o la API responde 404,
-        llama a notFound() de next/navigation y crea app/heroes/[id]/not-found.tsx. Muestra
-        retrato, rol, coste y las estadísticas recorriendo el objeto (paso 5).
-      </Pendiente>
+      <p className="kicker">{heroe.rol}</p>
+      <h1>{heroe.nombre}</h1>
+      <p>Coste: {heroe.coste} créditos</p>
+      <h2>Estadísticas</h2>
+      <ul>
+        {Object.entries(estadisticas).map(([nombre, valor]) => (
+          <li key={nombre}>
+            {nombre}: {valor}
+          </li>
+        ))}
+      </ul>
     </main>
   );
 }
