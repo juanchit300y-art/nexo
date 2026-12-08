@@ -244,10 +244,13 @@ Pendiente: Mantener las pruebas de paridad dentro del pipeline de CI en el paso 
 
 ## Módulo 6 · Performance web
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: apps/web/lib/cacheCatalogo.ts (crearCacheCatalogo, cacheCatalogoPublico, obtener, invalidar) 
+
+Prueba o captura: Pasaron los 3 grupos de casos de cacheCatalogo.ts en la plataforma (dos lecturas simultáneas ejecutan cargar una sola vez, invalidar fuerza recarga, errores permiten reintentar y una promesa pendiente antigua no pisa la caché nueva); npm run build y npm start en apps/web funcionaron sin errores. 
+
+Qué aprendí: A implementar deduplicación de promesas en vuelo y caché en memoria con contador de versión (versionActual === version) para evitar condiciones de carrera al invalidar, aplicándola únicamente a datos públicos (nunca a datos privados por sesión). También a diferenciar métricas de laboratorio (Lighthouse: LCP, CLS, TBT en condiciones simuladas) frente a métricas de campo reales (INP y Core Web Vitals con usuarios reales). 
+
+Pendiente: Registrar las 3 corridas de Lighthouse antes/después con imágenes optimizadas (next/image) y análisis del bundle sobre el sitio desplegado en Vercel.
 
 ## Módulo 6 · Desarrollo asistido por IA
 
