@@ -83,7 +83,7 @@ export function App() {
   return (
     <main>
       <header>
-        <p>RETO 04 / MI LABORATORIO</p>
+        <p className="kicker">RETO 04 / MI LABORATORIO</p>
         <h1>NEXO</h1>
         <p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p>
         <p>Equipo: {ids.length} / 4</p>{" "}
@@ -99,7 +99,7 @@ export function App() {
       </header>
 
       {/* el botón para simular un fixture invalido por el ZOD (carga el fixture invalido y el zod lo valida y lanza el error)*/}
-      <button onClick={probarFixtureInvalido}>Simular catálogo inválido</button>
+      <button className="boton-primario" onClick={probarFixtureInvalido}>Simular catálogo inválido</button>
 
       {/* conectamos las 5 props de EstadoCatalogo - aparecen como botones con todos los heroes*/}
       <EstadoCatalogo
@@ -119,7 +119,7 @@ export function App() {
         <div role="alert">
           <p>{carga.mensaje}</p>
           {/* si hay un error deja el boton reintentar peoveniente de useCatalogo */}
-          <button onClick={reintentar}>Reintentar</button>
+          <button className="boton-primario" onClick={reintentar}>Reintentar</button>
         </div>
       ) : (
         <>
