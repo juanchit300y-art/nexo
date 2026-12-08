@@ -184,10 +184,13 @@ Pendiente: A estructurar un CRUD REST completo sobre una función auxiliar reuti
 
 ## Módulo 5 · Autenticación y autorización
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: apps/web/lib/autenticacion.ts (registrarUsuario, iniciarSesion, obtenerUsuarioActual, cerrarSesion, leerRespuestaAuth), apps/web/context/sesion.tsx (SesionProveedor, useSesion), apps/web/app/ingresar/page.tsx (Ingresar), apps/web/components/Cabecera.tsx (Cabecera, manejarSalir)
+
+Prueba o captura: Pasaron los 3 grupos de casos de autenticacion.ts en la plataforma (registro y login envían credenciales, /auth/me y /auth/logout envían Bearer token, 204 sin leer JSON y rechazo HTTP/red); `tsc --noEmit` en `apps/web` pasó con 0 errores; en `http://localhost:3000/ingresar` se comprobó registro, login con estado "Ingresando…", visualización del usuario en Cabecera, manejo de error 401 y cierre de sesión revocando el token.
+
+Qué aprendí: A gestionar sesiones verificadas por servidor conservando el token solo en memoria mediante React Context (`SesionProveedor`), enviando `Authorization: Bearer <token>` en rutas privadas, revocando el token con `POST /auth/logout` (`204 No Content`), limpiando sesión ante un `401` y permitiendo reintentar si falla la red al salir.
+
+Pendiente: Conectar la vista de `/coordinacion` para rol `coordinador` y probar el acceso 403 a un ID ajeno con dos cuentas al conectar `/equipos`.
 
 ## Módulo 5 · Formularios complejos
 

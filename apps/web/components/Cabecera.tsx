@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSesion } from "../context/sesion";
+import { useState } from "react";
+import { cerrarSesion } from "../lib/autenticacion";
 
 const enlaces = [
   { href: "/", texto: "Campaña" },
@@ -12,7 +14,33 @@ const enlaces = [
 
 export function Cabecera() {
   const ruta = usePathname();
-  const { sesion } = useSesion();
+
+  // parte de cerrar sesion (el boton)
+  const { sesion, limpiarSesion } = useSesion();
+  const [saliendo, setSaliendo] = useState(false);
+  const [errorSalir, setErrorSalir] = useState("");
+
+  // habilita el boton salir para que revoque el token con cerrarSesion(sesion.token) y luego
+  // llame a limpiarSesion()
+  async function manejarSalir() {
+    if (!sesion) return;
+    setErrorSalir("");
+    setSaliendo(true);
+    try {
+      await cerrarSesion(sesion.token);
+      limpiarSesion();
+    } catch (err) {
+      const e = err as Error & { status?: number };
+      if (e.status === 401) {
+        limpiarSesion();
+      } else {
+        setErrorSalir(e.message || "Error al cerrar sesión. Reintenta.");
+      }
+    } finally {
+      setSaliendo(false);
+    }
+  }
+
   const actual = (href: string) => (ruta === href ? "page" : undefined);
 
   return (
@@ -37,9 +65,10 @@ export function Cabecera() {
           <span>{sesion.usuario.usuario}</span>
           {/* Paso 19: llama a cerrarSesion(sesion.token) y después a limpiarSesion().
               Si falla la red, muestra el error y permite reintentar. */}
-          <button type="button" className="boton-primario" disabled>
-            Salir
+          <button type="button" className="boton-primario" onClick={manejarSalir} disabled={saliendo}>
+            {saliendo ? "Saliendo…" : "Salir"}
           </button>
+          {errorSalir && <span role="alert">{errorSalir}</span>}
         </div>
       ) : (
         <Link href="/ingresar" className="boton-primario">
