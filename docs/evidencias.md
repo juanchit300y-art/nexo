@@ -254,10 +254,13 @@ Pendiente: Registrar las 3 corridas de Lighthouse antes/después con imágenes o
 
 ## Módulo 6 · Desarrollo asistido por IA
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: packages/dominio/normalizarIds.ts (normalizarIds), tests/normalizarIds.test.ts, docs/ia.md 
+
+Prueba o captura: Pasaron los 3 grupos de casos de normalizarIds en la plataforma (no convierte strings/booleanos, descarta 0/negativos/decimales/NaN y elimina duplicados sin mutar); npx vitest run pasó 8/8 pruebas y npm run typecheck pasó con 0 errores; los 3 usos de IA y la sugerencia rechazada quedaron documentados en docs/ia.md. 
+
+Qué aprendí: Que el código generado por IA debe auditarse siempre contra el contrato y casos límite reales (por ejemplo Number(true) === 1 y Boolean(-3) === true en valor.map(Number).filter(Boolean)), validando cada corrección con pruebas automatizadas y sin compartir nunca secretos ni credenciales. 
+
+Pendiente: Mantener actualizado docs/ia.md si se incorporan nuevas asistencias durante el cierre del proyecto.
 
 ## Módulo 6 · CI/CD y DevOps
 
