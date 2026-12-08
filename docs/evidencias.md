@@ -174,10 +174,13 @@ Pendiente: Completar el resto del CRUD de equipos y asignaciones en el paso 18 (
 
 ## Módulo 5 · REST API
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: apps/web/lib/operaciones.ts (solicitar, listarEquipos, obtenerEquipo, crearEquipo, reemplazarEquipo, actualizarEquipo, eliminarEquipo, listarAsignaciones, obtenerAsignacion, crearAsignacion, reemplazarAsignacion, actualizarAsignacion, eliminarAsignacion), apps/web/lib/servicios.ts (obtenerHeroes, obtenerHeroe)
+
+Prueba o captura: Pasaron los 3 grupos de casos de operaciones.ts en la plataforma (los 12 métodos con URL, verbo HTTP, token Bearer y cuerpo JSON; datos devueltos sin constantes; manejo de 204 No Content sin leer JSON y propagación de errores 400, 401, 403, 404, 409 y de red); `npm run build` en `apps/web` compiló sin errores.
+
+Qué aprendí: A estructurar un CRUD REST completo sobre una función auxiliar reutilizable (`solicitar`) que maneja los 5 verbos (`GET`, `POST`, `PUT` para reemplazo total, `PATCH` para edición parcial y `DELETE` devolviendo `undefined` en respuestas `204 No Content` sin llamar `response.json()`), enviando siempre `Authorization: Bearer <token>` y propagando los códigos HTTP con `error.mensaje`.
+
+Pendiente: A estructurar un CRUD REST completo sobre una función auxiliar reutilizable (`solicitar`) que maneja los 5 verbos (`GET`, `POST`, `PUT` para reemplazo total, `PATCH` para edición parcial y `DELETE` devolviendo `undefined` en respuestas `204 No Content` sin llamar `response.json()`), enviando siempre `Authorization: Bearer <token>` y propagando los códigos HTTP con `error.mensaje`.
 
 ## Módulo 5 · Autenticación y autorización
 
