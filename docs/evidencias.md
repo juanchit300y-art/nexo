@@ -234,10 +234,13 @@ Pendiente: Mantener Context + reducer en apps/web para la sesión y el equipo, y
 
 ## Módulo 6 · WebAssembly
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: wasm/potencia.wat (media), labs/vite/public/potencia.wasm (binario compilado), labs/vite/src/potenciaWasm.ts (cargarMediaWasm, calcularPotenciaConFallback, mediaJS), tests/wasm.test.ts (pruebas de paridad y fallback) 
+
+Prueba o captura: Pasaron los 3 grupos de casos de potencia.wat en la plataforma (compila y exporta media, enteros/cero/decimales, sin redondear prematuramente); se compiló labs/vite/public/potencia.wasm con wabt; npm test pasó 6/6 pruebas verificando paridad exacta entre potencia.wasm y resumirEquipo en JS, así como el fallback automático a JS cuando WASM no está disponible; npm run typecheck pasó con 0 errores. 
+
+Qué aprendí: A escribir una función en WAT usando la máquina de pila (local.get, f64.add, f64.const, f64.div), compilarla a .wasm, instanciarla con WebAssembly.instantiateStreaming y diseñar un fallback seguro a JavaScript redondeando solo al final. Conclusión de rendimiento: para 2–4 héroes con aritmética simple, el costo de descargar e instanciar el binario .wasm hace que JavaScript puro sea más rápido; WASM solo compensa en cómputo intensivo sostenido. 
+
+Pendiente: Mantener las pruebas de paridad dentro del pipeline de CI en el paso 27.
 
 ## Módulo 6 · Performance web
 
