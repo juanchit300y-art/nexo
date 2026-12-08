@@ -1,10 +1,18 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { FiltrosCatalogo } from "../../../components/FiltrosCatalogo";
 import { PanelEquipo } from "../../../components/PanelEquipo";
 import { Pendiente } from "../../../components/Pendiente";
+import { consultarMision } from "../../../lib/consultas";
 
 type Props = {
   params: Promise<{ id: string }>;
+};
+
+type MisionGraphQL = {
+  nombre: string;
+  lugar: { nombre: string };
+  heroes: { id: number; nombre: string; rol: string }[];
 };
 
 // Formación de un equipo para una misión. La clase tema-formacion cambia el acento a
@@ -12,16 +20,27 @@ type Props = {
 export default async function Formacion({ params }: Props) {
   const { id } = await params;
   const misionId = Number(id);
+  if (!Number.isInteger(misionId) || misionId <= 0) {
+    notFound();
+  }
+
+  const mision = (await consultarMision(misionId)) as MisionGraphQL | null;
+  if (!mision) {
+    notFound();
+  }
+
   return (
     <main className="pagina tema-formacion">
       <Link href="/">← Volver a la campaña</Link>
-      <p className="kicker">Cuartel de operaciones</p>
-      <h1>Formación · misión {id}</h1>
-      <Pendiente pasos={[22, 12]} titulo="Briefing de la misión">
-        Consulta la misión con consultarMision(misionId) por GraphQL (paso 22) y muestra nombre,
-        lugar, presupuesto, objetivo y roles en un diálogo accesible: foco atrapado, Escape para
-        cerrar y foco de vuelta al botón que lo abrió.
-      </Pendiente>
+      <p className="kicker">Cuartel de operaciones · {mision.lugar.nombre}</p>
+      <h1>{mision.nombre}</h1>
+      <section aria-label="Briefing de la misión">
+        <p>Lugar: {mision.lugar.nombre}</p>
+        <p>
+          Héroes sugeridos:{" "}
+          {mision.heroes.map((h) => `${h.nombre} (${h.rol})`).join(", ")}
+        </p>
+      </section>
       <div className="dos-columnas">
         <section aria-label="Héroes disponibles">
           <FiltrosCatalogo />

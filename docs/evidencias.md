@@ -214,10 +214,13 @@ Pendiente: Aplicar `interpretarEquipo` también al listar equipos en `/equipos` 
 
 ## Módulo 5 · GraphQL
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: apps/web/lib/consultas.ts (ejecutarGraphQL, consultarMision, asignarEquipo, QUERY_MISION, MUTATION_ASIGNAR), apps/web/app/formacion/[id]/page.tsx (Formacion)
+
+Prueba o captura: Pasaron los 3 grupos de casos de consultas.ts en la plataforma (consulta válida contra esquema de prueba, variables y Bearer token en la mutación asignarEquipo, y rechazo de HTTP 200 con arreglo `errors` además de errores HTTP y de red); `tsc --noEmit` en `apps/web` pasó con 0 errores; en `http://localhost:3000/formacion/1` y `/formacion/2` se renderizan el nombre real de la misión, su lugar y sus héroes desde `POST /graphql`.
+
+Qué aprendí: Que GraphQL concentra consultas (`query`) y escrituras (`mutation`) en una sola ruta `POST /graphql` enviando `{ query, variables }`, permite pedir campos anidados (`mision → lugar, heroes`) en un solo viaje, y exige revisar `json.errors` incluso cuando la respuesta HTTP es `200 OK`.
+
+Pendiente: Conectar la mutación `asignarEquipo` al botón "Asignar" en `PanelEquipo` al completar el flujo de guardado y asignación.
 
 ## Módulo 4 · Reactividad y signals
 
