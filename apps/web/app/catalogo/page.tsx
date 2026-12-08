@@ -1,21 +1,19 @@
 import { FiltrosCatalogo } from "../../components/FiltrosCatalogo";
-import { Pendiente } from "../../components/Pendiente";
-import { EnlaceHeroe } from "../../components/EnlaceHeroe";
+import { cargarCatalogoServidor } from "../../lib/catalogoServidor";
+import { API_NEXO } from "../../lib/config";
+import type { Heroe } from "../../../../packages/dominio/tipos";
 
 // Catálogo completo. Componente de servidor: carga los datos y pasa los héroes a un
 // componente cliente que filtra.
-export default function Catalogo() {
+export default async function Catalogo() {
+  const datos = (await cargarCatalogoServidor(API_NEXO)) as { heroes?: Heroe[] };
+  const heroes = Array.isArray(datos.heroes) ? datos.heroes : [];
+
   return (
     <main className="pagina">
       <p className="kicker">Arsenal de héroes</p>
       <h1>Catálogo</h1>
-      <FiltrosCatalogo />
-      <Pendiente pasos={[16, 17, 25]} titulo="Lista de héroes">
-        Carga los 18 héroes (cargarCatalogoServidor o recorriendo las páginas con obtenerHeroes) y
-        dibuja {"heroes.map((heroe) => <TarjetaHeroe key={heroe.id} heroe={heroe} />)"}. Usa la caché
-        del paso 25 para no repetir peticiones.
-      </Pendiente>
-      <p>Acceso directo de prueba: <EnlaceHeroe heroe={{ id: 1, nombre: "Bruma" }} /></p>
+      <FiltrosCatalogo heroes={heroes} />
     </main>
   );
 }

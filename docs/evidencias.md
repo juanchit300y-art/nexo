@@ -154,10 +154,13 @@ Pendiente: Reemplazar los marcadores `<Pendiente>` con carga en servidor (paso 1
 
 ## Módulo 4 · Arquitecturas de rendering
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: apps/web/lib/catalogoServidor.ts (cargarCatalogoServidor), apps/web/app/catalogo/page.tsx (Catalogo, Server Component SSR/RSC), apps/web/components/FiltrosCatalogo.tsx (FiltrosCatalogo, Client Component con "use client"), apps/web/components/TarjetaHeroe.tsx (TarjetaHeroe), apps/web/app/loading.tsx y apps/web/app/error.tsx
+
+Prueba o captura: Pasaron los 3 grupos de casos de cargarCatalogoServidor en la plataforma (URL recibida y cache: "no-store", devuelve datos sin fijarlos, propaga errores HTTP con status y errores de red); en `apps/web` `npm run build` compiló sin errores marcando `/catalogo` como ruta dinámica (`ƒ` SSR) y rutas sin fetch dinámico como estáticas (`○` SSG); en `npm start` (`http://localhost:3000/catalogo`) el HTML inicial (`Ctrl + U`) ya contiene los 18 héroes y el filtro por nombre/rol funciona en vivo tras la hidratación.
+
+Qué aprendí: La diferencia entre SSG (HTML generado en build), SSR con `cache: "no-store"` (HTML generado en el servidor en cada petición), RSC (componentes de servidor que no envían su JS al navegador) y Client Components (`"use client"`, único JS que se hidrata para `useState` y eventos interactivos como los filtros).
+
+Pendiente: Completar la página SSG de información/portada y conectar el planificador interactivo CSR en `/formacion/[id]` en los siguientes pasos.
 
 ## Módulo 5 · Servicios web
 

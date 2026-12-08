@@ -1,5 +1,5 @@
 import type { Heroe } from "../../../packages/dominio/tipos";
-import { Pendiente } from "./Pendiente";
+import { EnlaceHeroe } from "./EnlaceHeroe";
 
 type Props = {
   heroe: Heroe;
@@ -8,12 +8,27 @@ type Props = {
 
 // Tarjeta de un héroe del catálogo. Recibe los datos por props; no hace peticiones.
 export function TarjetaHeroe({ heroe }: Props) {
+  const estadisticas = {
+    Fuerza: heroe.fuerza,
+    Inteligencia: heroe.inteligencia,
+    Velocidad: heroe.velocidad,
+  };
+
   return (
-    <Pendiente pasos={[2, 15, 36]} titulo={`Tarjeta de ${heroe.nombre}`}>
-      Lleva aquí tu TarjetaHeroe del laboratorio (paso 2): retrato del atlas, rol, coste,
-      estadísticas y botón Reclutar que despacha {"{ tipo: \"añadir\", id }"} al EquipoContext.
-      El nombre enlaza al expediente con EnlaceHeroe (paso 15). Los estilos van en
-      TarjetaHeroe.module.css (paso 36).
-    </Pendiente>
+    <article className="tarjeta">
+      <h2>
+        <EnlaceHeroe heroe={heroe} />
+      </h2>
+      <p>
+        {heroe.rol} · {heroe.coste} créditos
+      </p>
+      <ul>
+        {Object.entries(estadisticas).map(([nombre, valor]) => (
+          <li key={nombre}>
+            {nombre}: {valor}
+          </li>
+        ))}
+      </ul>
+    </article>
   );
 }
