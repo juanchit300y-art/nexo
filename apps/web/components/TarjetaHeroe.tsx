@@ -40,14 +40,6 @@ export function TarjetaHeroe({
         </Link>
       </div>
 
-      <div className={styles.visual}>
-        <span className={styles.insigniaRol}>{heroe.rol}</span>
-        <RetratoHeroe heroe={heroe} variante="cuerpo" className={styles.figura} />
-        <Link href={rutaHeroe(heroe.id)} className={styles.enlaceExpediente}>
-          Ver expediente ↗
-        </Link>
-      </div>
-
       <div className={styles.cuerpo}>
         <div className={styles.cabeceraDatos}>
           <div>

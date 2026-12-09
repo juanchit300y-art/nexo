@@ -29,9 +29,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding: var(--espacio-6) var(--espacio-4) var(--espacio-4);
+  padding: var(--espacio-5) var(--espacio-4) var(--espacio-3);
   background: radial-gradient(
-    ellipse at 50% 60%,
+    ellipse at 50% 58%,
     color-mix(in srgb, var(--color-acento) 14%, transparent),
     var(--color-fondo-profundo) 72%
   );
@@ -51,7 +51,7 @@
 }
 
 .figura {
-  max-width: 11.5rem;
+  max-width: 10.5rem;
   transition: transform var(--duracion-media) var(--curva-nexo);
 }
 
@@ -180,6 +180,7 @@
 .botonCompleto {
   width: 100%;
   justify-content: center;
+  padding: var(--espacio-3) var(--espacio-4);
 }
 
 .botonRetirar {
