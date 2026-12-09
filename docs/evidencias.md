@@ -114,9 +114,13 @@ Pendiente: Aplicar FormData y validación en cliente/servidor en el paso de form
 
 ## Módulo 4 · Componentes UI modernos
 
-Archivo y símbolo: labs/vite/src/EstadoCatalogo.tsx (EstadoCatalogo, Props), labs/vite/src/TarjetaHeroe.tsx (TarjetaHeroe), labs/vite/src/App.tsx (App, integración de EstadoCatalogo con onReintentar y onSeleccionar), packages/estilos/primitivos.css, packages/estilos/semanticos.css (.tema-formacion), packages/estilos/escalas.css, packages/estilos/base.css, packages/estilos/contraste.ts y tests/contraste.test.ts.
+Archivo y símbolo: labs/vite/src/EstadoCatalogo.tsx (EstadoCatalogo, Props), labs/vite/src/TarjetaHeroe.tsx (TarjetaHeroe), labs/vite/src/App.tsx (App, integración de EstadoCatalogo con onReintentar y onSeleccionar), packages/estilos/primitivos.css, packages/estilos/semanticos.css (.tema-formacion), packages/estilos/escalas.css, packages/estilos/base.css, packages/estilos/contraste.ts y tests/contraste.test.ts, apps/web/app/globals.css, apps/web/app/layout.tsx, apps/web/components/TarjetaHeroe.module.css y apps/web/components/TarjetaHeroe.tsx a Archivo y símbolo.
 
-Prueba o captura: Pasaron los 3 grupos de casos de EstadoCatalogo en la plataforma (carga y error accesibles con role="status" y role="alert", lista vacía "Sin héroes" y nombres recibidos, callbacks Reintentar y seleccionar); npm run typecheck pasó con 0 errores; en npm run dev se comprobaron los 4 estados (cargando, error con Reintentar, vacío al buscar un texto inexistente y selección por ratón y teclado con Tab + Enter). 
+Prueba o captura: 
+
+Pasaron los 3 grupos de casos de EstadoCatalogo en la plataforma (carga y error accesibles con role="status" y role="alert", lista vacía "Sin héroes" y nombres recibidos, callbacks Reintentar y seleccionar); npm run typecheck pasó con 0 errores; en npm run dev se comprobaron los 4 estados (cargando, error con Reintentar, vacío al buscar un texto inexistente y selección por ratón y teclado con Tab + Enter). 
+
+las tarjetas del catálogo en http://localhost:3000/catalogo se compararon con la referencia NEXO (mismo fondo #0c181a, tipografía Space Grotesk / DM Sans, elevación en hover y 0 colores hexadecimales en components/*.module.css
 
 Qué aprendí: 
 
