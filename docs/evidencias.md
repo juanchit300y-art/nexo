@@ -114,7 +114,7 @@ Pendiente: Aplicar FormData y validación en cliente/servidor en el paso de form
 
 ## Módulo 4 · Componentes UI modernos
 
-Archivo y símbolo: labs/vite/src/EstadoCatalogo.tsx (EstadoCatalogo, Props), labs/vite/src/TarjetaHeroe.tsx (TarjetaHeroe), labs/vite/src/App.tsx (App, integración de EstadoCatalogo con onReintentar y onSeleccionar), packages/estilos/primitivos.css, packages/estilos/semanticos.css (.tema-formacion).
+Archivo y símbolo: labs/vite/src/EstadoCatalogo.tsx (EstadoCatalogo, Props), labs/vite/src/TarjetaHeroe.tsx (TarjetaHeroe), labs/vite/src/App.tsx (App, integración de EstadoCatalogo con onReintentar y onSeleccionar), packages/estilos/primitivos.css, packages/estilos/semanticos.css (.tema-formacion), packages/estilos/escalas.css, packages/estilos/base.css, packages/estilos/contraste.ts y tests/contraste.test.ts.
 
 Prueba o captura: Pasaron los 3 grupos de casos de EstadoCatalogo en la plataforma (carga y error accesibles con role="status" y role="alert", lista vacía "Sin héroes" y nombres recibidos, callbacks Reintentar y seleccionar); npm run typecheck pasó con 0 errores; en npm run dev se comprobaron los 4 estados (cargando, error con Reintentar, vacío al buscar un texto inexistente y selección por ratón y teclado con Tab + Enter). 
 
@@ -123,6 +123,9 @@ Qué aprendí:
 A encapsular los estados visuales y accesibles de un catálogo (carga, error, vacío y lista) en un componente reutilizable con retornos tempranos, usando atributos ARIA (role="status" y role="alert") y botones nativos (<button type="button">) para garantizar navegación por teclado y foco. 
 
 Además, separar tokens primitivos (valores en bruto como --nexo-lima-300 y --nexo-oro-300) de tokens semánticos (uso como --color-acento y --color-foco) permite cambiar toda la vista /formacion/[id] al tema dorado con .tema-formacion sobrescribiendo solo 3 variables sin duplicar estilos en los componentes.
+
+Qué aprendí: Se comprobó el contraste WCAG de la paleta con contraste.ts y tests/contraste.test.ts: --color-borde (#304243 sobre #0c181a) da 1.71, lo cual solo sirve para separadores decorativos, por eso los campos de formulario e inputs interactivos usan --color-borde-fuerte (#6d897a), que supera el mínimo 3:1 exigido por WCAG 1.4.11 para controles de interfaz.
+
 
 Pendiente: Construir los tokens globales de diseño (pasos 30–36), diálogo y responsive completo a 360, 768 y 1440 px en la aplicación Next.js.
 
