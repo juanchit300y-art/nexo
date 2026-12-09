@@ -121,7 +121,7 @@ export default function Coordinacion() {
           </p>
           <div>
             <Link href="/ingresar" className="boton-primario">
-              Ingresar
+              Ir a iniciar sesión
             </Link>
           </div>
         </section>

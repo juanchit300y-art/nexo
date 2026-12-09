@@ -290,7 +290,7 @@ export default function MisEquipos() {
             asignaciones guardadas en la API de NEXO.
           </p>
           <Link href="/ingresar" className="boton-primario">
-            Ingresar
+            Ir a iniciar sesión
           </Link>
         </section>
       </main>
