@@ -1,45 +1,76 @@
-# NEXO · Taller guiado
+# NEXO · Central de héroes (Reto 4)
 
-Base ejecutable del laboratorio Vite. La aplicación final Next.js, los servicios y la base de datos se construyen durante el taller; no están resueltos en esta descarga.
+Aplicación web para explorar héroes, formar escuadrones respetando presupuesto, potencia y roles obligatorios, gestionar equipos persistentes y coordinar misiones contra la API docente de NEXO v2.
 
-## Inicio
+- **Producción (Vercel):** https://nexo-kohl-nine.vercel.app
+- **API docente v2:** https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v2
 
-Usa Node 22.12 o superior. Abre esta carpeta en VS Code y ejecuta en su terminal:
+## Requisitos
 
-```sh
-npm install
+- Node.js 22.12 o superior
+- npm
+
+## Variables de entorno
+
+Consulta [.env.example](./.env.example). Para ejecutar `apps/web` en local, crea `apps/web/.env.local` con:
+
+```env
+NEXT_PUBLIC_NEXO_API=https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v2
+```
+
+## Cómo ejecutar el proyecto
+
+### 1. Aplicación principal Next.js (`apps/web`)
+```bash
+cd apps/web
+npm ci
+npm run dev
+```
+Abre `http://localhost:3000`. Rutas principales:
+- `/` — Campaña: portada (`next/image`), misiones SSR y diálogo de briefing.
+- `/catalogo` — Arsenal de 18 héroes con búsqueda, filtros por rol, ordenamiento y filtros compartibles en URL.
+- `/heroes/[id]` — Expediente individual con atributos, potencia media y reclutamiento.
+- `/formacion/[id]` — Formación de escuadrón con tema dorado (`.tema-formacion`), cuartel de 4 puestos, planificador en vivo (`resumirEquipo`), briefing GraphQL y guardado/asignación.
+- `/ingresar` — Registro e inicio de sesión (token en memoria, limpieza automática en `401`).
+- `/equipos` — CRUD de equipos (`GET`, `PATCH`, `PUT`, `DELETE` con manejo de `204` y `409`) y gestión de asignaciones.
+- `/coordinacion` — Publicación de misiones (`POST /misiones`, protegida por rol `coordinador` con rechazo `403`).
+
+### 2. Laboratorio Vite, pruebas y calidad (raíz)
+```bash
+npm ci
+npm run lint
+npm run typecheck
+npm test
+npm run build
 npm run dev
 ```
 
-Abre la URL que indica Vite. Debes ver 18 héroes o un error con reintento. Guarda package-lock.json y usa npm ci en las siguientes instalaciones.
+### 3. Laboratorio aislado de Signals (`labs/signals`)
+```bash
+cd labs/signals
+npm ci
+npm run build
+```
 
-## Cada paso
-
-1. Completa el archivo en la guía.
-2. Ejecuta sus pruebas cuando estén disponibles.
-3. Crea o reemplaza el archivo en la ruta indicada, sin borrar tu trabajo previo.
-4. Importa el módulo donde se indica y comprueba el cambio visible.
-5. Ejecuta npm run typecheck y npm run build.
-
-Las pruebas del navegador cubren casos de funciones, no sustituyen TypeScript, integración, seguridad ni revisión docente. Los pasos locales requieren pruebas en tu proyecto.
-
-## Estructura final
+## Estructura del repositorio
 
 ```text
 nexo-taller/
-  labs/vite/          Laboratorio inicial, ya ejecutable
-  packages/dominio/  Tipos y funciones compartidas
-  apps/web/          Crear con Next.js en el paso 15
-  labs/signals/      Crear en el paso 23
-  wasm/              Crear en el paso 24
-  tests/             Añadir durante el taller
-  docs/              Evidencias y decisiones
+  apps/web/          Aplicación final Next.js App Router (desplegada en Vercel)
+  packages/dominio/  Tipos y lógica pura compartida (filtros, reducer, resumen, Zod, normalizarIds)
+  packages/estilos/  Sistema de tokens CSS (primitivos, escalas, semánticos, base y contraste WCAG)
+  labs/vite/         Laboratorio React + Vite (pasos 1–14 y consumo de potencia.wasm)
+  labs/signals/      Laboratorio aislado de reactividad con Preact Signals
+  wasm/              Módulo WebAssembly (potencia.wat)
+  tests/             Pruebas unitarias Vitest (reducer, contraste WCAG, WASM, normalizarIds) y E2E Playwright
+  scripts/           Prueba de humo contra producción (comprobarPublicacion.ts)
+  docs/              Evidencias, despliegue, instalación, uso de IA y guion de sustentación
 ```
 
-No crees apps/web ni labs/signals con plantillas antes de ejecutar sus generadores. Después copia los archivos del paso. Los ZIP de avance incluyen un archivo actual y ejercicios aprobados; no sustituyen el repositorio local ni respaldan modificaciones hechas en VS Code.
+## Documentación de entrega
 
-## Recursos
-
-Catálogo y arte original: https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1/catalogo
-Uso educativo en el reto NEXO.
-Guía: https://frontend-ucaldas-yanethm.fly.dev/modulo-6/reto-nexo#taller
+- [Matriz de 29 evidencias](./docs/evidencias.md)
+- [Despliegue, prueba de humo y rollback](./docs/despliegue.md)
+- [Guion de demostración (5 minutos)](./docs/demostracion.md)
+- [Registro de desarrollo asistido por IA](./docs/ia.md)
+- [Instalación y versiones](./docs/instalacion.md)

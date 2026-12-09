@@ -114,13 +114,13 @@ Pendiente: Aplicar FormData y validación en cliente/servidor en el paso de form
 
 ## Módulo 4 · Componentes UI modernos
 
-Archivo y símbolo: labs/vite/src/EstadoCatalogo.tsx (EstadoCatalogo, Props), labs/vite/src/TarjetaHeroe.tsx (TarjetaHeroe), labs/vite/src/App.tsx (App, integración de EstadoCatalogo con onReintentar y onSeleccionar), packages/estilos/primitivos.css, packages/estilos/semanticos.css (.tema-formacion), packages/estilos/escalas.css, packages/estilos/base.css, packages/estilos/contraste.ts y tests/contraste.test.ts, apps/web/app/globals.css, apps/web/app/layout.tsx, apps/web/components/TarjetaHeroe.module.css y apps/web/components/TarjetaHeroe.tsx a Archivo y símbolo.
+Archivo y símbolo: labs/vite/src/EstadoCatalogo.tsx (EstadoCatalogo, Props), labs/vite/src/TarjetaHeroe.tsx (TarjetaHeroe), labs/vite/src/App.tsx (App, integración de EstadoCatalogo con onReintentar y onSeleccionar), packages/estilos/primitivos.css, packages/estilos/semanticos.css (.tema-formacion), packages/estilos/escalas.css, packages/estilos/base.css, packages/estilos/contraste.ts y tests/contraste.test.ts, apps/web/app/globals.css, apps/web/app/layout.tsx, apps/web/components/TarjetaHeroe.module.css y apps/web/components/TarjetaHeroe.tsx.
 
 Prueba o captura: 
 
 Pasaron los 3 grupos de casos de EstadoCatalogo en la plataforma (carga y error accesibles con role="status" y role="alert", lista vacía "Sin héroes" y nombres recibidos, callbacks Reintentar y seleccionar); npm run typecheck pasó con 0 errores; en npm run dev se comprobaron los 4 estados (cargando, error con Reintentar, vacío al buscar un texto inexistente y selección por ratón y teclado con Tab + Enter). 
 
-las tarjetas del catálogo en http://localhost:3000/catalogo se compararon con la referencia NEXO (mismo fondo #0c181a, tipografía Space Grotesk / DM Sans, elevación en hover y 0 colores hexadecimales en components/*.module.css
+las tarjetas del catálogo en http://localhost:3000/catalogo se compararon con la referencia NEXO (mismo fondo #0c181a, tipografía Space Grotesk / DM Sans, elevación en hover y 0 colores hexadecimales en components/*.module.css)
 
 Qué aprendí: 
 
@@ -128,10 +128,10 @@ A encapsular los estados visuales y accesibles de un catálogo (carga, error, va
 
 Además, separar tokens primitivos (valores en bruto como --nexo-lima-300 y --nexo-oro-300) de tokens semánticos (uso como --color-acento y --color-foco) permite cambiar toda la vista /formacion/[id] al tema dorado con .tema-formacion sobrescribiendo solo 3 variables sin duplicar estilos en los componentes.
 
-Qué aprendí: Se comprobó el contraste WCAG de la paleta con contraste.ts y tests/contraste.test.ts: --color-borde (#304243 sobre #0c181a) da 1.71, lo cual solo sirve para separadores decorativos, por eso los campos de formulario e inputs interactivos usan --color-borde-fuerte (#6d897a), que supera el mínimo 3:1 exigido por WCAG 1.4.11 para controles de interfaz.
+Se comprobó el contraste WCAG de la paleta con contraste.ts y tests/contraste.test.ts: --color-borde (#304243 sobre #0c181a) da 1.71, lo cual solo sirve para separadores decorativos, por eso los campos de formulario e inputs interactivos usan --color-borde-fuerte (#6d897a), que supera el mínimo 3:1 exigido por WCAG 1.4.11 para controles de interfaz.
 
 
-Pendiente: Construir los tokens globales de diseño (pasos 30–36), diálogo y responsive completo a 360, 768 y 1440 px en la aplicación Next.js.
+Pendiente: Pendiente: Ninguno; tokens globales (pasos 30–36), diálogo de briefing y diseño responsivo quedaron integrados en apps/web.
 
 ## Módulo 3 · Tooling y flujo de desarrollo
 
@@ -301,4 +301,4 @@ Prueba o captura: Pasaron los 3 grupos de casos de revisarEntrega en la platafor
 
 Qué aprendí: A organizar una entrega profesional verificable: historial de commits atómicos, matriz de 29 evidencias trazables a archivos y pruebas reales, guion de sustentación de cinco minutos y documentación ejecutable (instalación, despliegue, IA y rollback). 
 
-Pendiente: Completar los pasos 30–36 de tokens CSS, reemplazar los <Pendiente> restantes en apps/web y actualizar README.md con la URL final de producción.
+Pendiente: Ejecutar recorrido E2E final con Playwright sobre la URL de producción tras el último despliegue en Vercel.
