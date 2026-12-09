@@ -1,0 +1,26 @@
+.pagina {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: var(--espacio-7) var(--margen-pagina) var(--espacio-9);
+  display: grid;
+  gap: var(--espacio-6);
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--espacio-4);
+}
+
+.cabecera h1 {
+  margin: var(--espacio-2) 0 0;
+}
+
+.descripcion {
+  margin: 0;
+  color: var(--color-texto-suave);
+  max-width: 48ch;
+  font-size: var(--texto-sm);
+}

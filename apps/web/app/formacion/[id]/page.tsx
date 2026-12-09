@@ -1,9 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { EscenarioEquipo } from "../../../components/EscenarioEquipo";
 import { FiltrosCatalogo } from "../../../components/FiltrosCatalogo";
 import { PanelEquipo } from "../../../components/PanelEquipo";
-import { Pendiente } from "../../../components/Pendiente";
+import { cargarCatalogoServidor } from "../../../lib/catalogoServidor";
+import { API_NEXO } from "../../../lib/config";
 import { consultarMision } from "../../../lib/consultas";
+import type { CatalogoWeb, MisionWeb } from "../../../lib/tiposWeb";
+import styles from "./page.module.css";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -24,32 +28,78 @@ export default async function Formacion({ params }: Props) {
     notFound();
   }
 
-  const mision = (await consultarMision(misionId)) as MisionGraphQL | null;
-  if (!mision) {
+  const [misionGraphQL, catalogoRaw] = await Promise.all([
+    consultarMision(misionId) as Promise<MisionGraphQL | null>,
+    cargarCatalogoServidor(API_NEXO),
+  ]);
+
+  if (!misionGraphQL) {
     notFound();
   }
 
+  const catalogo = catalogoRaw as Partial<CatalogoWeb>;
+  const heroes = Array.isArray(catalogo.heroes) ? catalogo.heroes : [];
+  const misiones = Array.isArray(catalogo.misiones) ? catalogo.misiones : [];
+
+  const misionDetalle: MisionWeb = misiones.find((m) => m.id === misionId) ?? {
+    id: misionId,
+    nombre: misionGraphQL.nombre,
+    presupuesto: 100,
+    objetivo: 180,
+    rolesRequeridos: ["Vanguardia", "Control"],
+    riesgo: "Moderado",
+    descripcion:
+      "Prepara tu escuadrón y cumple las condiciones de la operación.",
+  };
+
   return (
-    <main className="pagina tema-formacion">
-      <Link href="/">← Volver a la campaña</Link>
-      <p className="kicker">Cuartel de operaciones · {mision.lugar.nombre}</p>
-      <h1>{mision.nombre}</h1>
-      <section aria-label="Briefing de la misión">
-        <p>Lugar: {mision.lugar.nombre}</p>
-        <p>
-          Héroes sugeridos:{" "}
-          {mision.heroes.map((h) => `${h.nombre} (${h.rol})`).join(", ")}
-        </p>
-      </section>
-      <div className="dos-columnas">
-        <section aria-label="Héroes disponibles">
-          <FiltrosCatalogo />
-          <Pendiente pasos={[17, 25]} titulo="Héroes para reclutar">
-            Reutiliza la lista del catálogo con TarjetaHeroe. El botón Reclutar despacha
-            {" { tipo: \"añadir\", id } "} y marca la tarjeta como seleccionada.
-          </Pendiente>
+    <main className={`${styles.pagina} tema-formacion`}>
+      <Link href="/" className={styles.volver}>
+        ← Volver a la campaña
+      </Link>
+
+      <header className={styles.cabecera}>
+        <div>
+          <p className="kicker">
+            Preparación del escuadrón · {misionGraphQL.lugar.nombre}
+          </p>
+          <h1>{misionDetalle.nombre}</h1>
+          <p className={styles.subtitulo}>
+            Recluta tus unidades. Equilibra los roles. Prepara y guarda tu
+            operación.
+          </p>
+        </div>
+
+        {misionGraphQL.heroes.length > 0 && (
+          <p className={styles.sugeridos}>
+            <strong>Sugeridos (GraphQL):</strong>{" "}
+            {misionGraphQL.heroes
+              .map((h) => `${h.nombre} (${h.rol})`)
+              .join(" · ")}
+          </p>
+        )}
+      </header>
+
+      <EscenarioEquipo
+        heroes={heroes}
+        lugar={misionGraphQL.lugar.nombre}
+        riesgo={misionDetalle.riesgo}
+      />
+
+      <div id="arsenal" className={styles.dosColumnas}>
+        <section className={styles.arsenal} aria-labelledby="titulo-arsenal">
+          <div>
+            <p className="kicker">02 / El escuadrón</p>
+            <h2 id="titulo-arsenal">Arsenal de héroes</h2>
+          </div>
+          <FiltrosCatalogo
+            heroes={heroes}
+            compacto
+            presupuestoMaximo={misionDetalle.presupuesto}
+          />
         </section>
-        <PanelEquipo misionId={misionId} />
+
+        <PanelEquipo mision={misionDetalle} heroes={heroes} />
       </div>
     </main>
   );

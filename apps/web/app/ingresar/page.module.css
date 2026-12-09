@@ -1,0 +1,105 @@
+.pagina {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: var(--espacio-8) var(--margen-pagina) var(--espacio-9);
+  display: grid;
+  place-items: center;
+}
+
+.tarjeta {
+  width: min(460px, 100%);
+  display: grid;
+  gap: var(--espacio-5);
+}
+
+.cabecera {
+  display: grid;
+  gap: var(--espacio-2);
+}
+
+.cabecera h1 {
+  margin: 0;
+  font-size: var(--texto-titulo);
+}
+
+.subtitulo {
+  margin: 0;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.pestanas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--espacio-2);
+  padding: var(--espacio-1);
+  background: var(--color-fondo-profundo);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+}
+
+.pestana {
+  background: transparent;
+  color: var(--color-texto-suave);
+  border: 0;
+  border-radius: var(--radio-sm);
+  padding: var(--espacio-2) var(--espacio-3);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pestanaActiva {
+  background: var(--color-superficie-activa);
+  color: var(--color-acento);
+}
+
+.formulario {
+  display: grid;
+  gap: var(--espacio-4);
+}
+
+.campo {
+  display: grid;
+  gap: var(--espacio-2);
+}
+
+.campo label {
+  font-size: var(--texto-xs);
+  letter-spacing: var(--interletra-etiqueta);
+  text-transform: uppercase;
+  color: var(--color-texto-tenue);
+}
+
+.campo input {
+  width: 100%;
+  background: var(--color-fondo-profundo);
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  padding: var(--espacio-3) var(--espacio-4);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-sm);
+}
+
+.error {
+  margin: 0;
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: var(--radio-md);
+  border: 1px solid var(--color-peligro);
+  background: color-mix(in srgb, var(--color-peligro) 12%, transparent);
+  color: var(--color-texto-peligro);
+  font-size: var(--texto-sm);
+}
+
+.botonAncho {
+  width: 100%;
+  justify-content: center;
+}
+
+.notaSeguridad {
+  margin: 0;
+  font-size: var(--texto-xs);
+  color: var(--color-texto-tenue);
+}

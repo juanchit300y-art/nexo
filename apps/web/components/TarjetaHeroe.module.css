@@ -1,5 +1,7 @@
 /* Estilos propios de la tarjeta. Solo tokens: sin colores, px de texto ni espacios a mano. */
 .tarjeta {
+  display: flex;
+  flex-direction: column;
   background: var(--color-superficie);
   border: 1px solid var(--color-borde);
   border-radius: var(--radio-lg);
@@ -21,10 +23,69 @@
   background: var(--color-superficie-activa);
 }
 
+.visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--espacio-6) var(--espacio-4) var(--espacio-4);
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    color-mix(in srgb, var(--color-acento) 14%, transparent),
+    var(--color-fondo-profundo) 72%
+  );
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.insigniaRol {
+  position: absolute;
+  top: var(--espacio-3);
+  left: var(--espacio-3);
+  padding: var(--espacio-1) var(--espacio-3);
+  border-radius: var(--radio-sm);
+  border: 1px solid var(--color-borde-fuerte);
+  background: color-mix(in srgb, var(--color-fondo-profundo) 82%, transparent);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
+}
+
+.figura {
+  max-width: 11.5rem;
+  transition: transform var(--duracion-media) var(--curva-nexo);
+}
+
+.tarjeta:hover .figura {
+  transform: scale(1.04);
+}
+
+.enlaceExpediente {
+  position: absolute;
+  left: var(--espacio-3);
+  bottom: var(--espacio-2);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
+  text-decoration: none;
+  transition: color var(--duracion-rapida) var(--curva-nexo);
+}
+
+.enlaceExpediente:hover {
+  color: var(--color-acento);
+}
+
 .cuerpo {
-  display: grid;
-  gap: var(--espacio-2);
-  padding: var(--espacio-5);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--espacio-3);
+  padding: var(--espacio-4);
+}
+
+.cabeceraDatos {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-3);
 }
 
 .rol {
@@ -33,7 +94,7 @@
   font-size: var(--texto-xs);
   letter-spacing: var(--interletra-etiqueta);
   text-transform: uppercase;
-  color: var(--color-texto-suave);
+  color: var(--color-acento);
 }
 
 .nombre {
@@ -45,8 +106,117 @@
   color: var(--color-texto);
 }
 
+.nombre a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nombre a:hover {
+  color: var(--color-acento);
+}
+
+.coste {
+  display: grid;
+  justify-items: end;
+  flex-shrink: 0;
+}
+
+.costeValor {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-lg);
+  line-height: var(--altura-linea-titulo);
+  color: var(--color-texto);
+}
+
+.costeEtiqueta {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-tenue);
+}
+
+.barras {
+  display: grid;
+  gap: var(--espacio-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.barraItem {
+  display: grid;
+  gap: var(--espacio-1);
+}
+
+.barraTexto {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--texto-xs);
+  color: var(--color-texto-tenue);
+}
+
+.barraTexto strong {
+  color: var(--color-texto);
+  font-weight: 500;
+}
+
+.pista {
+  height: var(--espacio-1);
+  border-radius: var(--radio-pildora);
+  background: var(--color-fondo-profundo);
+  overflow: hidden;
+}
+
+.relleno {
+  display: block;
+  height: 100%;
+  border-radius: var(--radio-pildora);
+  background: var(--color-acento);
+}
+
+.pieAccion {
+  margin-top: auto;
+  padding-top: var(--espacio-2);
+}
+
+.botonCompleto {
+  width: 100%;
+  justify-content: center;
+}
+
+.botonRetirar {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  background: transparent;
+  color: var(--color-acento);
+  border: 1px solid var(--color-acento);
+  border-radius: var(--radio-md);
+  padding: var(--espacio-3) var(--espacio-4);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background var(--duracion-rapida) var(--curva-nexo),
+    color var(--duracion-rapida) var(--curva-nexo);
+}
+
+.botonRetirar:hover {
+  background: color-mix(in srgb, var(--color-acento) 14%, transparent);
+}
+
+.botonDeshabilitado {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tarjeta:hover {
+    transform: none;
+  }
+
+  .tarjeta:hover .figura {
     transform: none;
   }
 }

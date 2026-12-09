@@ -1,0 +1,216 @@
+.panel {
+  position: sticky;
+  top: var(--espacio-5);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  padding: var(--espacio-5);
+  display: grid;
+  gap: var(--espacio-4);
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.estadoInsignia {
+  font-size: var(--texto-xs);
+  padding: var(--espacio-1) var(--espacio-3);
+  border-radius: var(--radio-pildora);
+  border: 1px solid var(--color-borde-fuerte);
+  color: var(--color-texto-suave);
+}
+
+.estadoListo {
+  background: var(--color-acento);
+  border-color: var(--color-acento);
+  color: var(--color-sobre-acento);
+  font-weight: 700;
+}
+
+.tituloMision {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-lg);
+}
+
+.descripcion {
+  margin: 0;
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+.requisitosCaja {
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie-elevada);
+  border: 1px solid var(--color-borde);
+  display: grid;
+  gap: var(--espacio-1);
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+.requisitosCaja strong {
+  color: var(--color-texto);
+}
+
+.cabeceraPuestos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.cabeceraPuestos h2 {
+  margin: 0;
+  font-size: var(--texto-base);
+}
+
+.botonVaciar {
+  background: none;
+  border: 0;
+  color: var(--color-texto-tenue);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-xs);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.botonVaciar:hover {
+  color: var(--color-acento);
+}
+
+.listaPuestos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--espacio-2);
+}
+
+.puestoOcupado,
+.puestoVacio {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-2) var(--espacio-3);
+  border-radius: var(--radio-md);
+  border: 1px solid var(--color-borde);
+  min-height: 3.5rem;
+}
+
+.puestoOcupado {
+  background: var(--color-superficie-elevada);
+}
+
+.puestoVacio {
+  border-style: dashed;
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-xs);
+}
+
+.miniRetrato {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+}
+
+.datosPuesto {
+  display: grid;
+  min-width: 0;
+}
+
+.datosPuesto strong {
+  font-size: var(--texto-sm);
+  color: var(--color-texto);
+}
+
+.datosPuesto span {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-tenue);
+}
+
+.botonRetirar {
+  margin-left: auto;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radio-sm);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-lg);
+  line-height: 1;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+}
+
+.botonRetirar:hover {
+  color: var(--color-peligro);
+  border-color: var(--color-peligro);
+}
+
+.metricas {
+  display: grid;
+  gap: var(--espacio-3);
+  padding-top: var(--espacio-2);
+  border-top: 1px solid var(--color-borde);
+}
+
+.metrica {
+  display: grid;
+  gap: var(--espacio-1);
+}
+
+.metricaTexto {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+.metricaTexto strong {
+  color: var(--color-texto);
+}
+
+.metricaExcedida {
+  color: var(--color-texto-peligro);
+}
+
+.pista {
+  height: var(--espacio-1);
+  border-radius: var(--radio-pildora);
+  background: var(--color-fondo-profundo);
+  overflow: hidden;
+}
+
+.relleno {
+  display: block;
+  height: 100%;
+  border-radius: var(--radio-pildora);
+  background: var(--color-acento);
+}
+
+.rellenoPeligro {
+  background: var(--color-peligro);
+}
+
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: var(--espacio-3) 0 0;
+  border-top: 1px solid var(--color-borde);
+  display: grid;
+  gap: var(--espacio-2);
+  font-size: var(--texto-xs);
+}
+
+.cumple {
+  color: var(--color-acento);
+}
+
+.falta {
+  color: var(--color-texto-tenue);
+}

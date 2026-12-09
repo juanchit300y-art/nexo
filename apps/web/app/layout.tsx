@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { DM_Sans, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
-import "./esqueleto.css";
 import { Cabecera } from "../components/Cabecera";
 import { Proveedores } from "../components/Proveedores";
+import styles from "./layout.module.css";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -27,11 +27,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="es" className={`${dmSans.variable} ${spaceGrotesk.variable}`}>
       <body>
-        <Proveedores>
-          <Cabecera />
-          {children}
-        </Proveedores>
-        <footer className="pie-app">NEXO · Reto 04 · Frontend Universidad de Caldas</footer>
+        <div className={styles.contenedor}>
+          <Proveedores>
+            <Cabecera />
+            <div className={styles.contenido}>{children}</div>
+          </Proveedores>
+          <footer className={styles.pie}>
+            <div className={styles.pieInterior}>
+              <span>NEXO · Reto 04 · Frontend Universidad de Caldas</span>
+              <span>Central en línea</span>
+            </div>
+          </footer>
+        </div>
       </body>
     </html>
   );

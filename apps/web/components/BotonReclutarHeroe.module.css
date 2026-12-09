@@ -1,0 +1,37 @@
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-4);
+}
+
+.botonSecundario {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  background: transparent;
+  color: var(--color-acento);
+  border: 1px solid var(--color-acento);
+  border-radius: var(--radio-md);
+  padding: var(--espacio-4) var(--espacio-5);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botonSecundario:hover {
+  background: color-mix(in srgb, var(--color-acento) 14%, transparent);
+}
+
+.enlaceFormacion {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-borde-fuerte);
+  padding-bottom: var(--espacio-1);
+}
+
+.enlaceFormacion:hover {
+  color: var(--color-acento);
+}

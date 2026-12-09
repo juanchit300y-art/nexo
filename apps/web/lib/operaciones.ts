@@ -6,7 +6,7 @@ async function solicitar(
   ruta: string,
   token: string,
   metodo: "GET" | "POST" | "PUT" | "PATCH" | "DELETE",
-  cuerpo?: Record<string, unknown>
+  cuerpo?: Record<string, unknown>,
 ) {
   const headers: Record<string, string> = {
     Authorization: `Bearer ${token}`,
@@ -32,7 +32,9 @@ async function solicitar(
     } catch {
       // Si el error no trae cuerpo JSON, conservamos statusText
     }
-    const error = new Error(`HTTP ${response.status}: ${detalle}`) as Error & { status: number };
+    const error = new Error(`HTTP ${response.status}: ${detalle}`) as Error & {
+      status: number;
+    };
     error.status = response.status;
     throw error;
   }
@@ -52,15 +54,26 @@ export async function obtenerEquipo(token: string, id: number) {
   return solicitar(`/equipos/${id}`, token, "GET");
 }
 
-export async function crearEquipo(token: string, datos: Record<string, unknown>) {
+export async function crearEquipo(
+  token: string,
+  datos: Record<string, unknown>,
+) {
   return solicitar("/equipos", token, "POST", datos);
 }
 
-export async function reemplazarEquipo(token: string, id: number, datos: Record<string, unknown>) {
+export async function reemplazarEquipo(
+  token: string,
+  id: number,
+  datos: Record<string, unknown>,
+) {
   return solicitar(`/equipos/${id}`, token, "PUT", datos);
 }
 
-export async function actualizarEquipo(token: string, id: number, cambios: Record<string, unknown>) {
+export async function actualizarEquipo(
+  token: string,
+  id: number,
+  cambios: Record<string, unknown>,
+) {
   return solicitar(`/equipos/${id}`, token, "PATCH", cambios);
 }
 
@@ -76,18 +89,36 @@ export async function obtenerAsignacion(token: string, id: number) {
   return solicitar(`/asignaciones/${id}`, token, "GET");
 }
 
-export async function crearAsignacion(token: string, datos: Record<string, unknown>) {
+export async function crearAsignacion(
+  token: string,
+  datos: Record<string, unknown>,
+) {
   return solicitar("/asignaciones", token, "POST", datos);
 }
 
-export async function reemplazarAsignacion(token: string, id: number, datos: Record<string, unknown>) {
+export async function reemplazarAsignacion(
+  token: string,
+  id: number,
+  datos: Record<string, unknown>,
+) {
   return solicitar(`/asignaciones/${id}`, token, "PUT", datos);
 }
 
-export async function actualizarAsignacion(token: string, id: number, cambios: Record<string, unknown>) {
+export async function actualizarAsignacion(
+  token: string,
+  id: number,
+  cambios: Record<string, unknown>,
+) {
   return solicitar(`/asignaciones/${id}`, token, "PATCH", cambios);
 }
 
 export async function eliminarAsignacion(token: string, id: number) {
   return solicitar(`/asignaciones/${id}`, token, "DELETE");
+}
+
+export async function crearMision(
+  token: string,
+  datos: Record<string, unknown>,
+) {
+  return solicitar("/misiones", token, "POST", datos);
 }

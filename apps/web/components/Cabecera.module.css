@@ -1,0 +1,104 @@
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--color-fondo) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.interior {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: var(--espacio-4) var(--margen-pagina);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-4);
+}
+
+.marca {
+  display: grid;
+  text-decoration: none;
+  color: var(--color-texto);
+}
+
+.marcaNombre {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-lg);
+  font-weight: 700;
+  line-height: var(--altura-linea-titulo);
+  letter-spacing: var(--interletra-titulo);
+}
+
+.marcaSub {
+  font-size: var(--texto-xs);
+  letter-spacing: var(--interletra-etiqueta);
+  text-transform: uppercase;
+  color: var(--color-texto-tenue);
+}
+
+.navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-5);
+}
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  color: var(--color-texto-suave);
+  text-decoration: none;
+  font-size: var(--texto-sm);
+  padding-bottom: var(--espacio-1);
+  border-bottom: 2px solid transparent;
+  transition:
+    color var(--duracion-rapida) var(--curva-nexo),
+    border-color var(--duracion-rapida) var(--curva-nexo);
+}
+
+.enlace:hover {
+  color: var(--color-texto);
+}
+
+.enlace[aria-current="page"] {
+  color: var(--color-acento);
+  border-bottom-color: var(--color-acento);
+}
+
+.contador {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 var(--espacio-1);
+  border-radius: var(--radio-pildora);
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+}
+
+.sesion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.usuario {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+  padding: var(--espacio-1) var(--espacio-3);
+  border-radius: var(--radio-pildora);
+  border: 1px solid var(--color-borde);
+  background: var(--color-superficie);
+}
+
+.errorSalir {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-peligro);
+}

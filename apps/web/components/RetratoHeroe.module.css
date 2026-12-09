@@ -1,0 +1,30 @@
+.cuerpoCompleto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background-repeat: no-repeat;
+  background-size: 600% 300%;
+  background-position: calc(var(--col, 0) * 20%) calc(var(--fila, 0) * 50%);
+}
+
+.retrato {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radio-md);
+  background-repeat: no-repeat;
+  background-size: 600% 300%;
+  background-position: calc(var(--col, 0) * 20%) calc(var(--fila, 0) * 50%);
+}
+
+.fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radio-md);
+  background: var(--color-superficie-elevada);
+  color: var(--color-acento);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-titulo);
+}
