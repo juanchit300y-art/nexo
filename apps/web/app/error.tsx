@@ -12,7 +12,7 @@ export default function ErrorPagina({
   return (
     <main className={styles.pagina} role="alert">
       <p className="kicker">Interrupción de señal</p>
-      <h1>Ocurrió un error</h1>
+      <h1>Conexión interrumpida</h1>
       <p>{error.message || "No pudimos cargar esta vista."}</p>
       <button type="button" className="boton-primario" onClick={() => reset()}>
         Reintentar

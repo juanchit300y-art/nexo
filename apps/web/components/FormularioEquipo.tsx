@@ -20,7 +20,7 @@ type Props = {
 };
 
 export function FormularioEquipo({ misionId }: Props) {
-  const { sesion } = useSesion();
+  const { sesion, limpiarSesion } = useSesion();
   const { ids } = useEquipo();
   const [errorServidor, setErrorServidor] = useState("");
   const [mensajeOk, setMensajeOk] = useState("");
@@ -76,9 +76,17 @@ export function FormularioEquipo({ misionId }: Props) {
         `Equipo guardado: «${equipo.nombre}» (ID ${equipo.id} · coste ${equipo.coste} cr. · potencia ${equipo.potencia} pts).`,
       );
     } catch (err) {
-      setErrorServidor(
-        err instanceof Error ? err.message : "Error al guardar el equipo",
-      );
+      const e = err as Error & { status?: number };
+      if (e.status === 401) {
+        limpiarSesion();
+        setErrorServidor(
+          "Tu sesión expiró o fue revocada (HTTP 401). Vuelve a ingresar.",
+        );
+      } else {
+        setErrorServidor(
+          err instanceof Error ? err.message : "Error al guardar el equipo",
+        );
+      }
     }
   }
 
@@ -96,11 +104,19 @@ export function FormularioEquipo({ misionId }: Props) {
         `Asignación #${asignacion.id} registrada por GraphQL: equipo #${asignacion.equipoId} → misión #${asignacion.misionId}.`,
       );
     } catch (err) {
-      setErrorAsignacion(
-        err instanceof Error
-          ? err.message
-          : "No se pudo asignar el equipo a la misión",
-      );
+      const e = err as Error & { status?: number };
+      if (e.status === 401) {
+        limpiarSesion();
+        setErrorAsignacion(
+          "Tu sesión expiró o fue revocada (HTTP 401). Vuelve a ingresar.",
+        );
+      } else {
+        setErrorAsignacion(
+          err instanceof Error
+            ? err.message
+            : "No se pudo asignar el equipo a la misión",
+        );
+      }
     } finally {
       setAsignando(false);
     }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BriefingMision } from "../../../components/BriefingMision";
 import { EscenarioEquipo } from "../../../components/EscenarioEquipo";
 import { FiltrosCatalogo } from "../../../components/FiltrosCatalogo";
 import { PanelEquipo } from "../../../components/PanelEquipo";
@@ -70,15 +71,21 @@ export default async function Formacion({ params }: Props) {
           </p>
         </div>
 
-        {misionGraphQL.heroes.length > 0 && (
-          <p className={styles.sugeridos}>
-            <strong>Sugeridos (GraphQL):</strong>{" "}
-            {misionGraphQL.heroes
-              .map((h) => `${h.nombre} (${h.rol})`)
-              .join(" · ")}
-          </p>
-        )}
+        <BriefingMision
+          mision={misionDetalle}
+          lugar={misionGraphQL.lugar.nombre}
+          heroesSugeridos={misionGraphQL.heroes}
+        />
       </header>
+
+      {misionGraphQL.heroes.length > 0 && (
+        <p className={styles.sugeridos}>
+          <strong>Sugeridos (GraphQL · {misionGraphQL.lugar.nombre}):</strong>{" "}
+          {misionGraphQL.heroes
+            .map((h) => `${h.nombre} (${h.rol})`)
+            .join(" · ")}
+        </p>
+      )}
 
       <EscenarioEquipo
         heroes={heroes}

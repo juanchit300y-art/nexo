@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { normalizarIds } from "../../../../packages/dominio/normalizarIds";
 import { useSesion } from "../../context/sesion";
 import { cacheCatalogoPublico } from "../../lib/cacheCatalogo";
 import {
@@ -36,7 +37,7 @@ function extraerEquiposValidos(equiposRaw: unknown): Equipo[] {
 
 // Equipos y asignaciones guardados en la API. Requiere sesión en memoria.
 export default function MisEquipos() {
-  const { sesion } = useSesion();
+  const { sesion, limpiarSesion } = useSesion();
   const [equipos, setEquipos] = useState<Equipo[]>([]);
   const [asignaciones, setAsignaciones] = useState<AsignacionWeb[]>([]);
   const [heroes, setHeroes] = useState<HeroeWeb[]>([]);
@@ -99,6 +100,11 @@ export default function MisEquipos() {
       })
       .catch((err) => {
         if (cancelado) return;
+        const e = err as Error & { status?: number };
+        if (e.status === 401) {
+          limpiarSesion();
+          return;
+        }
         setError(
           err instanceof Error
             ? err.message
@@ -112,7 +118,7 @@ export default function MisEquipos() {
     return () => {
       cancelado = true;
     };
-  }, [sesion]);
+  }, [sesion, limpiarSesion]);
 
   const cargando = Boolean(sesion) && tokenCargado !== sesion?.token;
 
@@ -145,21 +151,22 @@ export default function MisEquipos() {
       setError("El nombre del equipo debe tener entre 3 y 60 caracteres.");
       return;
     }
-    if (integrantesEditados.length < 2 || integrantesEditados.length > 4) {
+    const integrantesLimpios = normalizarIds(integrantesEditados);
+    if (integrantesLimpios.length < 2 || integrantesLimpios.length > 4) {
       setError("Un equipo debe tener entre 2 y 4 héroes.");
       return;
     }
 
     const cambiaronIntegrantes =
-      integrantesEditados.length !== equipoOriginal.integrantes.length ||
-      integrantesEditados.some((id, i) => id !== equipoOriginal.integrantes[i]);
+      integrantesLimpios.length !== equipoOriginal.integrantes.length ||
+      integrantesLimpios.some((id, i) => id !== equipoOriginal.integrantes[i]);
 
     setGuardandoEdicion(true);
     try {
       const respuesta = cambiaronIntegrantes
         ? await reemplazarEquipo(sesion.token, equipoOriginal.id, {
             nombre: nombreLimpio,
-            integrantes: integrantesEditados,
+            integrantes: integrantesLimpios,
           })
         : await actualizarEquipo(sesion.token, equipoOriginal.id, {
             nombre: nombreLimpio,
@@ -175,6 +182,11 @@ export default function MisEquipos() {
       setMensaje(`Cambios guardados en «${validado.equipo.nombre}».`);
       await cargarDatos(sesion.token);
     } catch (err) {
+      const errObj = err as Error & { status?: number };
+      if (errObj.status === 401) {
+        limpiarSesion();
+        return;
+      }
       setError(
         err instanceof Error
           ? err.message
@@ -197,7 +209,9 @@ export default function MisEquipos() {
       await cargarDatos(sesion.token);
     } catch (err) {
       const e = err as Error & { status?: number };
-      if (e.status === 409) {
+      if (e.status === 401) {
+        limpiarSesion();
+      } else if (e.status === 409) {
         setError(
           `No se puede eliminar «${equipo.nombre}» (HTTP 409): tiene asignaciones activas. Elimina primero sus asignaciones más abajo.`,
         );
@@ -221,6 +235,11 @@ export default function MisEquipos() {
       setMensaje("Asignación creada correctamente.");
       await cargarDatos(sesion.token);
     } catch (err) {
+      const errObj = err as Error & { status?: number };
+      if (errObj.status === 401) {
+        limpiarSesion();
+        return;
+      }
       setError(
         err instanceof Error ? err.message : "No se pudo crear la asignación.",
       );
@@ -238,6 +257,11 @@ export default function MisEquipos() {
       setMensaje(`Asignación #${id} eliminada correctamente (HTTP 204).`);
       await cargarDatos(sesion.token);
     } catch (err) {
+      const errObj = err as Error & { status?: number };
+      if (errObj.status === 401) {
+        limpiarSesion();
+        return;
+      }
       setError(
         err instanceof Error
           ? err.message

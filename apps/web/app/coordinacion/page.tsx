@@ -24,7 +24,7 @@ type MisionCreada = {
 // Vista de coordinación. La cabecera solo enlaza aquí si el rol es coordinador, pero
 // la API verifica el permiso: un operador que entre por la URL recibe 403.
 export default function Coordinacion() {
-  const { sesion } = useSesion();
+  const { sesion, limpiarSesion } = useSesion();
   const [nombre, setNombre] = useState("");
   const [lugarId, setLugarId] = useState(1);
   const [presupuesto, setPresupuesto] = useState(110);
@@ -92,7 +92,9 @@ export default function Coordinacion() {
       setNombre("");
     } catch (err) {
       const errObj = err as Error & { status?: number };
-      if (errObj.status === 403) {
+      if (errObj.status === 401) {
+        limpiarSesion();
+      } else if (errObj.status === 403) {
         setError(
           "Acceso denegado (HTTP 403): solo una cuenta con rol coordinador puede publicar nuevas misiones.",
         );
