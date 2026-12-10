@@ -3,7 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { IMAGEN_CIUDAD, type LugarWeb, type MisionWeb } from "../lib/tiposWeb";
+import { useSesion } from "../context/sesion";
+import { API_NEXO } from "../lib/config";
+import {
+  IMAGEN_CIUDAD,
+  type CatalogoWeb,
+  type LugarWeb,
+  type MisionWeb,
+} from "../lib/tiposWeb";
 import styles from "./ListaMisiones.module.css";
 
 type Props = {
@@ -13,9 +20,37 @@ type Props = {
 
 const POSICIONES = [styles.pos1, styles.pos2, styles.pos3];
 
-export function ListaMisiones({ misiones, lugares }: Props) {
+export function ListaMisiones({ misiones: misionesIniciales, lugares }: Props) {
+  const { sesion } = useSesion();
+  const [misionesPropias, setMisionesPropias] = useState<MisionWeb[] | null>(null);
   const [misionActiva, setMisionActiva] = useState<MisionWeb | null>(null);
   const dialogoRef = useRef<HTMLDialogElement | null>(null);
+
+  useEffect(() => {
+    if (!sesion?.token) return;
+    let cancelado = false;
+    const base = API_NEXO.replace(/\/+$/, "");
+
+    fetch(`${base}/catalogo`, {
+      cache: "no-store",
+      headers: { Authorization: `Bearer ${sesion.token}` },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((datos: Partial<CatalogoWeb> | null) => {
+        if (!cancelado && datos && Array.isArray(datos.misiones)) {
+          setMisionesPropias(datos.misiones);
+        }
+      })
+      .catch(() => {
+        // Si falla la recarga autenticada, conservamos las misiones públicas SSR.
+      });
+
+    return () => {
+      cancelado = true;
+    };
+  }, [sesion?.token]);
+
+  const misiones = sesion?.token && misionesPropias ? misionesPropias : misionesIniciales;
 
   useEffect(() => {
     const dialogo = dialogoRef.current;
@@ -65,9 +100,9 @@ export function ListaMisiones({ misiones, lugares }: Props) {
                   Operación {numero} · {nombreLugar(mision.lugarId)}
                 </p>
                 <h3 className={styles.nombre}>{mision.nombre}</h3>
-                {mision.descripcion && (
-                  <p className={styles.descripcion}>{mision.descripcion}</p>
-                )}
+                <p className={styles.descripcion}>
+                  {mision.descripcion ?? "Misión publicada por coordinación."}
+                </p>
 
                 <dl className={styles.metricas}>
                   <div>

@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { normalizarIds } from "../../../../packages/dominio/normalizarIds";
 import { useSesion } from "../../context/sesion";
-import { cacheCatalogoPublico } from "../../lib/cacheCatalogo";
+import { API_NEXO } from "../../lib/config";
 import {
   actualizarEquipo,
   crearAsignacion,
@@ -57,11 +57,20 @@ export default function MisEquipos() {
   const [misionParaAsignar, setMisionParaAsignar] = useState("1");
   const [creandoAsig, setCreandoAsig] = useState(false);
 
+  async function cargarCatalogoConToken(token: string) {
+    const base = API_NEXO.replace(/\/+$/, "");
+    const res = await fetch(`${base}/catalogo`, {
+      cache: "no-store",
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return res.ok ? res.json() : {};
+  }
+
   async function cargarDatos(token: string) {
     const [equiposRaw, asignacionesRaw, catalogoRaw] = await Promise.all([
       listarEquipos(token),
       listarAsignaciones(token),
-      cacheCatalogoPublico.obtener(),
+      cargarCatalogoConToken(token),
     ]);
 
     setEquipos(extraerEquiposValidos(equiposRaw));
@@ -83,7 +92,7 @@ export default function MisEquipos() {
     Promise.all([
       listarEquipos(sesion.token),
       listarAsignaciones(sesion.token),
-      cacheCatalogoPublico.obtener(),
+      cargarCatalogoConToken(sesion.token),
     ])
       .then(([equiposRaw, asignacionesRaw, catalogoRaw]) => {
         if (cancelado) return;

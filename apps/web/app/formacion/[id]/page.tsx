@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { BriefingMision } from "../../../components/BriefingMision";
 import { EscenarioEquipo } from "../../../components/EscenarioEquipo";
 import { FiltrosCatalogo } from "../../../components/FiltrosCatalogo";
+import { FormacionPrivada } from "../../../components/FormacionPrivada";
 import { PanelEquipo } from "../../../components/PanelEquipo";
 import { cargarCatalogoServidor } from "../../../lib/catalogoServidor";
 import { API_NEXO } from "../../../lib/config";
@@ -29,18 +30,22 @@ export default async function Formacion({ params }: Props) {
     notFound();
   }
 
-  const [misionGraphQL, catalogoRaw] = await Promise.all([
-    consultarMision(misionId) as Promise<MisionGraphQL | null>,
+  let misionGraphQL: MisionGraphQL | null = null;
+  const [misionRes, catalogoRaw] = await Promise.all([
+    consultarMision(misionId)
+      .then((res) => res as MisionGraphQL | null)
+      .catch(() => null),
     cargarCatalogoServidor(API_NEXO),
   ]);
-
-  if (!misionGraphQL) {
-    notFound();
-  }
+  misionGraphQL = misionRes;
 
   const catalogo = catalogoRaw as Partial<CatalogoWeb>;
   const heroes = Array.isArray(catalogo.heroes) ? catalogo.heroes : [];
   const misiones = Array.isArray(catalogo.misiones) ? catalogo.misiones : [];
+
+  if (!misionGraphQL) {
+    return <FormacionPrivada misionId={misionId} heroesIniciales={heroes} />;
+  }
 
   const misionDetalle: MisionWeb = misiones.find((m) => m.id === misionId) ?? {
     id: misionId,

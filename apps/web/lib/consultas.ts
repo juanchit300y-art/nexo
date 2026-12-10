@@ -78,8 +78,12 @@ const MUTATION_ASIGNAR = `
   }
 `;
 
-export async function consultarMision(id: number) {
-  const data = await ejecutarGraphQL<{ mision: unknown }>(QUERY_MISION, { id });
+export async function consultarMision(id: number, token?: string) {
+  const data = await ejecutarGraphQL<{ mision: unknown }>(
+    QUERY_MISION,
+    { id },
+    token
+  );
   return data.mision;
 }
 
